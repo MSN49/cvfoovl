@@ -115,7 +115,6 @@ export function emptyCv(): CvData {
 
 /** Merge unknown/partial data (e.g. AI parsed) into a complete CvData shape. */
 export function normalizeCv(input: unknown): CvData {
-  const base = emptyCv();
   const raw = (input ?? {}) as Record<string, unknown>;
   const personal = (raw['personal'] ?? {}) as Record<string, unknown>;
   const str = (v: unknown) => (typeof v === "string" ? v : v == null ? "" : String(v));
@@ -195,7 +194,6 @@ export function normalizeCv(input: unknown): CvData {
       company: str(e['company']),
       contact: str(e['contact']),
     })),
-    ...(base ? {} : {}),
   };
 }
 
