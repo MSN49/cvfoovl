@@ -14,16 +14,336 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      activity_logs: {
+        Row: {
+          action: string
+          created_at: string
+          id: string
+          meta: Json
+          user_id: string | null
+        }
+        Insert: {
+          action: string
+          created_at?: string
+          id?: string
+          meta?: Json
+          user_id?: string | null
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          id?: string
+          meta?: Json
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      ats_reports: {
+        Row: {
+          checks: Json
+          created_at: string
+          cv_id: string | null
+          detail_scores: Json
+          file_name: string | null
+          id: string
+          overall_score: number
+          suggestions: Json
+          user_id: string
+        }
+        Insert: {
+          checks?: Json
+          created_at?: string
+          cv_id?: string | null
+          detail_scores?: Json
+          file_name?: string | null
+          id?: string
+          overall_score?: number
+          suggestions?: Json
+          user_id: string
+        }
+        Update: {
+          checks?: Json
+          created_at?: string
+          cv_id?: string | null
+          detail_scores?: Json
+          file_name?: string | null
+          id?: string
+          overall_score?: number
+          suggestions?: Json
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ats_reports_cv_id_fkey"
+            columns: ["cv_id"]
+            isOneToOne: false
+            referencedRelation: "cvs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cvs: {
+        Row: {
+          created_at: string
+          data: Json
+          id: string
+          template: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          data?: Json
+          id?: string
+          template?: string
+          title?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          data?: Json
+          id?: string
+          template?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      export_history: {
+        Row: {
+          created_at: string
+          cv_id: string | null
+          format: string
+          id: string
+          template: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          cv_id?: string | null
+          format: string
+          id?: string
+          template?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          cv_id?: string | null
+          format?: string
+          id?: string
+          template?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "export_history_cv_id_fkey"
+            columns: ["cv_id"]
+            isOneToOne: false
+            referencedRelation: "cvs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      feedback: {
+        Row: {
+          created_at: string
+          id: string
+          message: string
+          rating: number | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          message: string
+          rating?: number | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message?: string
+          rating?: number | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      job_matches: {
+        Row: {
+          created_at: string
+          cv_id: string | null
+          id: string
+          job_description: string | null
+          job_title: string | null
+          matched_keywords: Json
+          missing_keywords: Json
+          missing_skills: Json
+          score: number
+          suggestions: Json
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          cv_id?: string | null
+          id?: string
+          job_description?: string | null
+          job_title?: string | null
+          matched_keywords?: Json
+          missing_keywords?: Json
+          missing_skills?: Json
+          score?: number
+          suggestions?: Json
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          cv_id?: string | null
+          id?: string
+          job_description?: string | null
+          job_title?: string | null
+          matched_keywords?: Json
+          missing_keywords?: Json
+          missing_skills?: Json
+          score?: number
+          suggestions?: Json
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_matches_cv_id_fkey"
+            columns: ["cv_id"]
+            isOneToOne: false
+            referencedRelation: "cvs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          phone: string | null
+          status: Database["public"]["Enums"]["account_status"]
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+          phone?: string | null
+          status?: Database["public"]["Enums"]["account_status"]
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          status?: Database["public"]["Enums"]["account_status"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      screening_reports: {
+        Row: {
+          created_at: string
+          cv_id: string | null
+          file_name: string | null
+          hr_summary: string | null
+          id: string
+          interview_chance: string | null
+          overall_score: number
+          strengths: Json
+          suggestions: Json
+          target_role: string | null
+          user_id: string
+          weaknesses: Json
+        }
+        Insert: {
+          created_at?: string
+          cv_id?: string | null
+          file_name?: string | null
+          hr_summary?: string | null
+          id?: string
+          interview_chance?: string | null
+          overall_score?: number
+          strengths?: Json
+          suggestions?: Json
+          target_role?: string | null
+          user_id: string
+          weaknesses?: Json
+        }
+        Update: {
+          created_at?: string
+          cv_id?: string | null
+          file_name?: string | null
+          hr_summary?: string | null
+          id?: string
+          interview_chance?: string | null
+          overall_score?: number
+          strengths?: Json
+          suggestions?: Json
+          target_role?: string | null
+          user_id?: string
+          weaknesses?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "screening_reports_cv_id_fkey"
+            columns: ["cv_id"]
+            isOneToOne: false
+            referencedRelation: "cvs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      account_status: "pending" | "member" | "rejected" | "suspended"
+      app_role: "pending" | "member" | "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +470,9 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      account_status: ["pending", "member", "rejected", "suspended"],
+      app_role: ["pending", "member", "admin"],
+    },
   },
 } as const
