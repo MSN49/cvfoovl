@@ -1,0 +1,30 @@
+import { useEffect, useState } from "react";
+import { Moon, Sun } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export function applyStoredTheme() {
+  if (typeof window === "undefined") return;
+  const stored = localStorage.getItem("foovl-theme");
+  document.documentElement.classList.toggle("dark", stored === "dark");
+}
+
+export function ThemeToggle() {
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    setDark(document.documentElement.classList.contains("dark"));
+  }, []);
+
+  const toggle = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("foovl-theme", next ? "dark" : "light");
+  };
+
+  return (
+    <Button variant="ghost" size="icon" onClick={toggle} aria-label="Ganti tema">
+      {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+    </Button>
+  );
+}
