@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
 import { Route as AuthenticatedPendingRouteImport } from './routes/_authenticated/pending'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app/index'
+import { Route as AuthenticatedAppAdminRouteImport } from './routes/_authenticated/app/admin'
 import { Route as AuthenticatedAppAtsRouteImport } from './routes/_authenticated/app/ats'
 import { Route as AuthenticatedAppAtsHistoryRouteImport } from './routes/_authenticated/app/ats-history'
 import { Route as AuthenticatedAppBuilderRouteImport } from './routes/_authenticated/app/builder'
@@ -51,6 +52,11 @@ const AuthenticatedPendingRoute = AuthenticatedPendingRouteImport.update({
 const AuthenticatedAppIndexRoute = AuthenticatedAppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
+const AuthenticatedAppAdminRoute = AuthenticatedAppAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
 const AuthenticatedAppAtsRoute = AuthenticatedAppAtsRouteImport.update({
@@ -103,6 +109,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/app': typeof AuthenticatedAppRouteWithChildren
   '/pending': typeof AuthenticatedPendingRoute
+  '/app/admin': typeof AuthenticatedAppAdminRoute
   '/app/ats': typeof AuthenticatedAppAtsRoute
   '/app/ats-history': typeof AuthenticatedAppAtsHistoryRoute
   '/app/builder': typeof AuthenticatedAppBuilderRoute
@@ -117,6 +124,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/pending': typeof AuthenticatedPendingRoute
+  '/app/admin': typeof AuthenticatedAppAdminRoute
   '/app/ats': typeof AuthenticatedAppAtsRoute
   '/app/ats-history': typeof AuthenticatedAppAtsHistoryRoute
   '/app/builder': typeof AuthenticatedAppBuilderRoute
@@ -134,6 +142,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/app': typeof AuthenticatedAppRouteWithChildren
   '/_authenticated/pending': typeof AuthenticatedPendingRoute
+  '/_authenticated/app/admin': typeof AuthenticatedAppAdminRoute
   '/_authenticated/app/ats': typeof AuthenticatedAppAtsRoute
   '/_authenticated/app/ats-history': typeof AuthenticatedAppAtsHistoryRoute
   '/_authenticated/app/builder': typeof AuthenticatedAppBuilderRoute
@@ -151,6 +160,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/app'
     | '/pending'
+    | '/app/admin'
     | '/app/ats'
     | '/app/ats-history'
     | '/app/builder'
@@ -165,6 +175,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/pending'
+    | '/app/admin'
     | '/app/ats'
     | '/app/ats-history'
     | '/app/builder'
@@ -181,6 +192,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/app'
     | '/_authenticated/pending'
+    | '/_authenticated/app/admin'
     | '/_authenticated/app/ats'
     | '/_authenticated/app/ats-history'
     | '/_authenticated/app/builder'
@@ -240,6 +252,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/app/'
       preLoaderRoute: typeof AuthenticatedAppIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/admin': {
+      id: '/_authenticated/app/admin'
+      path: '/admin'
+      fullPath: '/app/admin'
+      preLoaderRoute: typeof AuthenticatedAppAdminRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
     '/_authenticated/app/ats': {
@@ -302,6 +321,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedAppRouteChildren {
+  AuthenticatedAppAdminRoute: typeof AuthenticatedAppAdminRoute
   AuthenticatedAppAtsRoute: typeof AuthenticatedAppAtsRoute
   AuthenticatedAppAtsHistoryRoute: typeof AuthenticatedAppAtsHistoryRoute
   AuthenticatedAppBuilderRoute: typeof AuthenticatedAppBuilderRoute
@@ -314,6 +334,7 @@ interface AuthenticatedAppRouteChildren {
 }
 
 const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
+  AuthenticatedAppAdminRoute: AuthenticatedAppAdminRoute,
   AuthenticatedAppAtsRoute: AuthenticatedAppAtsRoute,
   AuthenticatedAppAtsHistoryRoute: AuthenticatedAppAtsHistoryRoute,
   AuthenticatedAppBuilderRoute: AuthenticatedAppBuilderRoute,
@@ -349,3 +370,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
