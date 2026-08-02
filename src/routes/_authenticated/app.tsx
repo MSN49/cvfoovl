@@ -75,7 +75,7 @@ function AppLayout() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (me && me.status !== "member") navigate({ to: "/app/../pending" as "/pending", replace: true });
+    if (me && me.status !== "member") navigate({ to: "/pending", replace: true });
   }, [me, navigate]);
 
   useEffect(() => {

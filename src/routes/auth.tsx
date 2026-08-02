@@ -41,13 +41,19 @@ function AuthPage() {
     setLoading(true);
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setLoading(false);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     navigate({ to: "/app", replace: true });
   };
 
   const signUp = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password.length < 6) return toast.error("Kata sandi minimal 6 karakter.");
+    if (password.length < 6) {
+      toast.error("Kata sandi minimal 6 karakter.");
+      return;
+    }
     setLoading(true);
     const { data, error } = await supabase.auth.signUp({
       email,
@@ -58,7 +64,10 @@ function AuthPage() {
       },
     });
     setLoading(false);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     if (!data.session) {
       toast.success("Registrasi berhasil. Cek email Anda untuk konfirmasi akun.");
       return;
@@ -72,7 +81,8 @@ function AuthPage() {
     const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
     if (result.error) {
       setLoading(false);
-      return toast.error("Gagal masuk dengan Google.");
+      toast.error("Gagal masuk dengan Google.");
+      return;
     }
     if (result.redirected) return;
     navigate({ to: "/app", replace: true });
