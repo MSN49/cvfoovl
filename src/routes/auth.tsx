@@ -68,11 +68,14 @@ function AuthPage() {
       toast.error(error.message);
       return;
     }
-    if (!data.session) {
-      toast.success("Registrasi berhasil. Cek email Anda untuk konfirmasi akun.");
-      return;
-    }
     toast.success("Registrasi berhasil. Akun Anda menunggu persetujuan admin.");
+    if (!data.session) {
+      const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
+      if (signInError) {
+        toast.error(signInError.message);
+        return;
+      }
+    }
     navigate({ to: "/app", replace: true });
   };
 
