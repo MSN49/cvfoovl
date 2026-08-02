@@ -15,7 +15,10 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
 import { Route as AuthenticatedPendingRouteImport } from './routes/_authenticated/pending'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app/index'
+import { Route as AuthenticatedAppAtsRouteImport } from './routes/_authenticated/app/ats'
 import { Route as AuthenticatedAppBuilderRouteImport } from './routes/_authenticated/app/builder'
+import { Route as AuthenticatedAppScreeningRouteImport } from './routes/_authenticated/app/screening'
+import { Route as AuthenticatedAppTemplatesRouteImport } from './routes/_authenticated/app/templates'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,25 +49,48 @@ const AuthenticatedAppIndexRoute = AuthenticatedAppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const AuthenticatedAppAtsRoute = AuthenticatedAppAtsRouteImport.update({
+  id: '/ats',
+  path: '/ats',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
 const AuthenticatedAppBuilderRoute = AuthenticatedAppBuilderRouteImport.update({
   id: '/builder',
   path: '/builder',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const AuthenticatedAppScreeningRoute =
+  AuthenticatedAppScreeningRouteImport.update({
+    id: '/screening',
+    path: '/screening',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppTemplatesRoute =
+  AuthenticatedAppTemplatesRouteImport.update({
+    id: '/templates',
+    path: '/templates',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/app': typeof AuthenticatedAppRouteWithChildren
   '/pending': typeof AuthenticatedPendingRoute
+  '/app/ats': typeof AuthenticatedAppAtsRoute
   '/app/builder': typeof AuthenticatedAppBuilderRoute
+  '/app/screening': typeof AuthenticatedAppScreeningRoute
+  '/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/app/': typeof AuthenticatedAppIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/pending': typeof AuthenticatedPendingRoute
+  '/app/ats': typeof AuthenticatedAppAtsRoute
   '/app/builder': typeof AuthenticatedAppBuilderRoute
+  '/app/screening': typeof AuthenticatedAppScreeningRoute
+  '/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/app': typeof AuthenticatedAppIndexRoute
 }
 export interface FileRoutesById {
@@ -74,14 +100,34 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/app': typeof AuthenticatedAppRouteWithChildren
   '/_authenticated/pending': typeof AuthenticatedPendingRoute
+  '/_authenticated/app/ats': typeof AuthenticatedAppAtsRoute
   '/_authenticated/app/builder': typeof AuthenticatedAppBuilderRoute
+  '/_authenticated/app/screening': typeof AuthenticatedAppScreeningRoute
+  '/_authenticated/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/app' | '/pending' | '/app/builder' | '/app/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/app'
+    | '/pending'
+    | '/app/ats'
+    | '/app/builder'
+    | '/app/screening'
+    | '/app/templates'
+    | '/app/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/pending' | '/app/builder' | '/app'
+  to:
+    | '/'
+    | '/auth'
+    | '/pending'
+    | '/app/ats'
+    | '/app/builder'
+    | '/app/screening'
+    | '/app/templates'
+    | '/app'
   id:
     | '__root__'
     | '/'
@@ -89,7 +135,10 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/app'
     | '/_authenticated/pending'
+    | '/_authenticated/app/ats'
     | '/_authenticated/app/builder'
+    | '/_authenticated/app/screening'
+    | '/_authenticated/app/templates'
     | '/_authenticated/app/'
   fileRoutesById: FileRoutesById
 }
@@ -143,6 +192,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppIndexRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/ats': {
+      id: '/_authenticated/app/ats'
+      path: '/ats'
+      fullPath: '/app/ats'
+      preLoaderRoute: typeof AuthenticatedAppAtsRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/app/builder': {
       id: '/_authenticated/app/builder'
       path: '/builder'
@@ -150,16 +206,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppBuilderRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/screening': {
+      id: '/_authenticated/app/screening'
+      path: '/screening'
+      fullPath: '/app/screening'
+      preLoaderRoute: typeof AuthenticatedAppScreeningRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/templates': {
+      id: '/_authenticated/app/templates'
+      path: '/templates'
+      fullPath: '/app/templates'
+      preLoaderRoute: typeof AuthenticatedAppTemplatesRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
   }
 }
 
 interface AuthenticatedAppRouteChildren {
+  AuthenticatedAppAtsRoute: typeof AuthenticatedAppAtsRoute
   AuthenticatedAppBuilderRoute: typeof AuthenticatedAppBuilderRoute
+  AuthenticatedAppScreeningRoute: typeof AuthenticatedAppScreeningRoute
+  AuthenticatedAppTemplatesRoute: typeof AuthenticatedAppTemplatesRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
 }
 
 const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
+  AuthenticatedAppAtsRoute: AuthenticatedAppAtsRoute,
   AuthenticatedAppBuilderRoute: AuthenticatedAppBuilderRoute,
+  AuthenticatedAppScreeningRoute: AuthenticatedAppScreeningRoute,
+  AuthenticatedAppTemplatesRoute: AuthenticatedAppTemplatesRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
 }
 
