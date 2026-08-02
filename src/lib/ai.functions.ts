@@ -9,7 +9,8 @@ export const parseCvFromText = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     const { askJson, PARSE_SYSTEM } = await import("./ai.server");
-    return askJson(PARSE_SYSTEM, data.text);
+    const raw = await askJson(PARSE_SYSTEM, data.text);
+    return { json: JSON.stringify(raw) };
   });
 
 export const runAtsCheck = createServerFn({ method: "POST" })
@@ -20,25 +21,22 @@ export const runAtsCheck = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }) => {
     const { askJson, ATS_SYSTEM } = await import("./ai.server");
-    const result = await askJson(
-      ATS_SYSTEM,
-      `Nama file: ${data.fileName ?? "cv.pdf"}\n\nIsi CV:\n${data.text}`,
+    const { toAtsResult } = await import("./ai.server");
+    const result = toAtsResult(
+      await askJson(ATS_SYSTEM, `Nama file: ${data.fileName ?? "cv.pdf"}\n\nIsi CV:\n${data.text}`),
     );
-    const overall = Number(result['overall'] ?? 0);
-    const { data: row } = await context.supabase
+    await context.supabase
       .from("ats_reports")
       .insert({
         user_id: context.userId,
         cv_id: data.cvId ?? null,
         file_name: data.fileName ?? null,
-        overall_score: Math.round(overall),
-        detail_scores: (result['detail'] ?? {}) as never,
-        checks: (result['checks'] ?? []) as never,
-        suggestions: (result['suggestions'] ?? []) as never,
-      })
-      .select("*")
-      .single();
-    return { result, row };
+        overall_score: result.overall,
+        detail_scores: result.detail as never,
+        checks: result.checks as never,
+        suggestions: result.suggestions as never,
+      });
+    return result;
   });
 
 export const runScreening = createServerFn({ method: "POST" })
@@ -48,28 +46,28 @@ export const runScreening = createServerFn({ method: "POST" })
     return input;
   })
   .handler(async ({ data, context }) => {
-    const { askJson, SCREENING_SYSTEM } = await import("./ai.server");
-    const result = await askJson(
-      SCREENING_SYSTEM,
-      `Posisi yang dilamar: ${data.targetRole || "tidak disebutkan"}\n\nIsi CV:\n${data.text}`,
+    const { askJson, SCREENING_SYSTEM, toScreeningResult } = await import("./ai.server");
+    const result = toScreeningResult(
+      await askJson(
+        SCREENING_SYSTEM,
+        `Posisi yang dilamar: ${data.targetRole || "tidak disebutkan"}\n\nIsi CV:\n${data.text}`,
+      ),
     );
-    const { data: row } = await context.supabase
+    await context.supabase
       .from("screening_reports")
       .insert({
         user_id: context.userId,
         cv_id: data.cvId ?? null,
         file_name: data.fileName ?? null,
         target_role: data.targetRole ?? null,
-        overall_score: Math.round(Number(result['overall'] ?? 0)),
-        interview_chance: String(result['interviewChance'] ?? ""),
-        hr_summary: String(result['summary'] ?? ""),
-        strengths: (result['strengths'] ?? []) as never,
-        weaknesses: (result['weaknesses'] ?? []) as never,
-        suggestions: (result['suggestions'] ?? []) as never,
-      })
-      .select("*")
-      .single();
-    return { result, row };
+        overall_score: result.overall,
+        interview_chance: result.interviewChance,
+        hr_summary: result.summary,
+        strengths: result.strengths as never,
+        weaknesses: result.weaknesses as never,
+        suggestions: result.suggestions as never,
+      });
+    return result;
   });
 
 export const runJobMatch = createServerFn({ method: "POST" })
@@ -80,21 +78,23 @@ export const runJobMatch = createServerFn({ method: "POST" })
     return input;
   })
   .handler(async ({ data, context }) => {
-    const { askJson, MATCH_SYSTEM } = await import("./ai.server");
-    const result = await askJson(
-      MATCH_SYSTEM,
-      `Posisi: ${data.jobTitle ?? "-"}\n\nJob Description:\n${data.jobDescription ?? "-"}\n\nIsi CV:\n${data.text}`,
+    const { askJson, MATCH_SYSTEM, toMatchResult } = await import("./ai.server");
+    const result = toMatchResult(
+      await askJson(
+        MATCH_SYSTEM,
+        `Posisi: ${data.jobTitle ?? "-"}\n\nJob Description:\n${data.jobDescription ?? "-"}\n\nIsi CV:\n${data.text}`,
+      ),
     );
     await context.supabase.from("job_matches").insert({
       user_id: context.userId,
       cv_id: data.cvId ?? null,
       job_title: data.jobTitle ?? null,
       job_description: data.jobDescription ?? null,
-      score: Math.round(Number(result['score'] ?? 0)),
-      matched_keywords: (result['matchedKeywords'] ?? []) as never,
-      missing_keywords: (result['missingKeywords'] ?? []) as never,
-      missing_skills: (result['missingSkills'] ?? []) as never,
-      suggestions: (result['suggestions'] ?? []) as never,
+      score: result.score,
+      matched_keywords: result.matchedKeywords as never,
+      missing_keywords: result.missingKeywords as never,
+      missing_skills: result.missingSkills as never,
+      suggestions: result.suggestions as never,
     });
     return result;
   });

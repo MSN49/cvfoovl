@@ -1,6 +1,70 @@
 const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
 const MODEL = "openai/gpt-5.6-sol";
 
+export type AtsCheck = { item: string; status: string; note: string };
+export type AtsResult = {
+  overall: number;
+  detail: Record<string, number>;
+  checks: AtsCheck[];
+  suggestions: string[];
+};
+export type ScreeningResult = {
+  overall: number;
+  interviewChance: string;
+  summary: string;
+  strengths: string[];
+  weaknesses: string[];
+  suggestions: string[];
+};
+export type MatchResult = {
+  score: number;
+  matchedKeywords: string[];
+  missingKeywords: string[];
+  missingSkills: string[];
+  missingExperience: string[];
+  suggestions: string[];
+};
+
+const num = (v: unknown) => (Number.isFinite(Number(v)) ? Math.max(0, Math.min(100, Math.round(Number(v)))) : 0);
+const strList = (v: unknown): string[] =>
+  Array.isArray(v) ? v.map((i) => (typeof i === "string" ? i : JSON.stringify(i))).filter(Boolean) : [];
+
+export function toAtsResult(raw: Record<string, unknown>): AtsResult {
+  const detailRaw = (raw['detail'] ?? {}) as Record<string, unknown>;
+  const detail: Record<string, number> = {};
+  Object.keys(detailRaw).forEach((k) => (detail[k] = num(detailRaw[k])));
+  const checks = Array.isArray(raw['checks'])
+    ? (raw['checks'] as Record<string, unknown>[]).map((c) => ({
+        item: String(c?.['item'] ?? ""),
+        status: String(c?.['status'] ?? "warning"),
+        note: String(c?.['note'] ?? ""),
+      }))
+    : [];
+  return { overall: num(raw['overall']), detail, checks, suggestions: strList(raw['suggestions']) };
+}
+
+export function toScreeningResult(raw: Record<string, unknown>): ScreeningResult {
+  return {
+    overall: num(raw['overall']),
+    interviewChance: String(raw['interviewChance'] ?? "Medium"),
+    summary: String(raw['summary'] ?? ""),
+    strengths: strList(raw['strengths']),
+    weaknesses: strList(raw['weaknesses']),
+    suggestions: strList(raw['suggestions']),
+  };
+}
+
+export function toMatchResult(raw: Record<string, unknown>): MatchResult {
+  return {
+    score: num(raw['score']),
+    matchedKeywords: strList(raw['matchedKeywords']),
+    missingKeywords: strList(raw['missingKeywords']),
+    missingSkills: strList(raw['missingSkills']),
+    missingExperience: strList(raw['missingExperience']),
+    suggestions: strList(raw['suggestions']),
+  };
+}
+
 export async function askJson(system: string, user: string): Promise<Record<string, unknown>> {
   const key = process.env['LOVABLE_API_KEY'];
   if (!key) throw new Error("Layanan AI belum dikonfigurasi.");
