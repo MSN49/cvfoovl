@@ -174,7 +174,7 @@ function BuilderPage() {
     setAtsBusy(true);
     setAtsScore(null);
     try {
-      const res = await ats({ data: { text: cvToPlainText(cv), fileName: title, cvId } });
+      const res = await ats({ data: { text: cvToPlainText(cv), fileName: title, ...(cvId ? { cvId } : {}) } });
       setAtsScore({ overall: res.overall, suggestions: res.suggestions.slice(0, 5) });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Gagal menganalisis CV.");
