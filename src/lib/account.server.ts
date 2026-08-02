@@ -45,9 +45,13 @@ export async function ensureAccount(userId: string, email: string, fullName: str
     if (error) throw new Error(error.message);
     profile = inserted;
 
-    await supabaseAdmin
-      .from("user_roles")
-      .insert(isFirst ? [{ user_id: userId, role: "admin" as const }, { user_id: userId, role: "member" as const }] : [{ user_id: userId, role: "pending" as const }]);
+    const roleRows: { user_id: string; role: AppRole }[] = isFirst
+      ? [
+          { user_id: userId, role: "admin" },
+          { user_id: userId, role: "member" },
+        ]
+      : [{ user_id: userId, role: "pending" }];
+    await supabaseAdmin.from("user_roles").insert(roleRows);
 
     await supabaseAdmin.from("activity_logs").insert({
       user_id: userId,
