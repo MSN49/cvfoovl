@@ -16,7 +16,11 @@ import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/ap
 import { Route as AuthenticatedPendingRouteImport } from './routes/_authenticated/pending'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app/index'
 import { Route as AuthenticatedAppAtsRouteImport } from './routes/_authenticated/app/ats'
+import { Route as AuthenticatedAppAtsHistoryRouteImport } from './routes/_authenticated/app/ats-history'
 import { Route as AuthenticatedAppBuilderRouteImport } from './routes/_authenticated/app/builder'
+import { Route as AuthenticatedAppCvHistoryRouteImport } from './routes/_authenticated/app/cv-history'
+import { Route as AuthenticatedAppHelpRouteImport } from './routes/_authenticated/app/help'
+import { Route as AuthenticatedAppProfileRouteImport } from './routes/_authenticated/app/profile'
 import { Route as AuthenticatedAppScreeningRouteImport } from './routes/_authenticated/app/screening'
 import { Route as AuthenticatedAppTemplatesRouteImport } from './routes/_authenticated/app/templates'
 
@@ -54,9 +58,31 @@ const AuthenticatedAppAtsRoute = AuthenticatedAppAtsRouteImport.update({
   path: '/ats',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const AuthenticatedAppAtsHistoryRoute =
+  AuthenticatedAppAtsHistoryRouteImport.update({
+    id: '/ats-history',
+    path: '/ats-history',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 const AuthenticatedAppBuilderRoute = AuthenticatedAppBuilderRouteImport.update({
   id: '/builder',
   path: '/builder',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
+const AuthenticatedAppCvHistoryRoute =
+  AuthenticatedAppCvHistoryRouteImport.update({
+    id: '/cv-history',
+    path: '/cv-history',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppHelpRoute = AuthenticatedAppHelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
+const AuthenticatedAppProfileRoute = AuthenticatedAppProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
 const AuthenticatedAppScreeningRoute =
@@ -78,7 +104,11 @@ export interface FileRoutesByFullPath {
   '/app': typeof AuthenticatedAppRouteWithChildren
   '/pending': typeof AuthenticatedPendingRoute
   '/app/ats': typeof AuthenticatedAppAtsRoute
+  '/app/ats-history': typeof AuthenticatedAppAtsHistoryRoute
   '/app/builder': typeof AuthenticatedAppBuilderRoute
+  '/app/cv-history': typeof AuthenticatedAppCvHistoryRoute
+  '/app/help': typeof AuthenticatedAppHelpRoute
+  '/app/profile': typeof AuthenticatedAppProfileRoute
   '/app/screening': typeof AuthenticatedAppScreeningRoute
   '/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/app/': typeof AuthenticatedAppIndexRoute
@@ -88,7 +118,11 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/pending': typeof AuthenticatedPendingRoute
   '/app/ats': typeof AuthenticatedAppAtsRoute
+  '/app/ats-history': typeof AuthenticatedAppAtsHistoryRoute
   '/app/builder': typeof AuthenticatedAppBuilderRoute
+  '/app/cv-history': typeof AuthenticatedAppCvHistoryRoute
+  '/app/help': typeof AuthenticatedAppHelpRoute
+  '/app/profile': typeof AuthenticatedAppProfileRoute
   '/app/screening': typeof AuthenticatedAppScreeningRoute
   '/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/app': typeof AuthenticatedAppIndexRoute
@@ -101,7 +135,11 @@ export interface FileRoutesById {
   '/_authenticated/app': typeof AuthenticatedAppRouteWithChildren
   '/_authenticated/pending': typeof AuthenticatedPendingRoute
   '/_authenticated/app/ats': typeof AuthenticatedAppAtsRoute
+  '/_authenticated/app/ats-history': typeof AuthenticatedAppAtsHistoryRoute
   '/_authenticated/app/builder': typeof AuthenticatedAppBuilderRoute
+  '/_authenticated/app/cv-history': typeof AuthenticatedAppCvHistoryRoute
+  '/_authenticated/app/help': typeof AuthenticatedAppHelpRoute
+  '/_authenticated/app/profile': typeof AuthenticatedAppProfileRoute
   '/_authenticated/app/screening': typeof AuthenticatedAppScreeningRoute
   '/_authenticated/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
@@ -114,7 +152,11 @@ export interface FileRouteTypes {
     | '/app'
     | '/pending'
     | '/app/ats'
+    | '/app/ats-history'
     | '/app/builder'
+    | '/app/cv-history'
+    | '/app/help'
+    | '/app/profile'
     | '/app/screening'
     | '/app/templates'
     | '/app/'
@@ -124,7 +166,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/pending'
     | '/app/ats'
+    | '/app/ats-history'
     | '/app/builder'
+    | '/app/cv-history'
+    | '/app/help'
+    | '/app/profile'
     | '/app/screening'
     | '/app/templates'
     | '/app'
@@ -136,7 +182,11 @@ export interface FileRouteTypes {
     | '/_authenticated/app'
     | '/_authenticated/pending'
     | '/_authenticated/app/ats'
+    | '/_authenticated/app/ats-history'
     | '/_authenticated/app/builder'
+    | '/_authenticated/app/cv-history'
+    | '/_authenticated/app/help'
+    | '/_authenticated/app/profile'
     | '/_authenticated/app/screening'
     | '/_authenticated/app/templates'
     | '/_authenticated/app/'
@@ -199,11 +249,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppAtsRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/ats-history': {
+      id: '/_authenticated/app/ats-history'
+      path: '/ats-history'
+      fullPath: '/app/ats-history'
+      preLoaderRoute: typeof AuthenticatedAppAtsHistoryRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/app/builder': {
       id: '/_authenticated/app/builder'
       path: '/builder'
       fullPath: '/app/builder'
       preLoaderRoute: typeof AuthenticatedAppBuilderRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/cv-history': {
+      id: '/_authenticated/app/cv-history'
+      path: '/cv-history'
+      fullPath: '/app/cv-history'
+      preLoaderRoute: typeof AuthenticatedAppCvHistoryRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/help': {
+      id: '/_authenticated/app/help'
+      path: '/help'
+      fullPath: '/app/help'
+      preLoaderRoute: typeof AuthenticatedAppHelpRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/profile': {
+      id: '/_authenticated/app/profile'
+      path: '/profile'
+      fullPath: '/app/profile'
+      preLoaderRoute: typeof AuthenticatedAppProfileRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
     '/_authenticated/app/screening': {
@@ -225,7 +303,11 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAppRouteChildren {
   AuthenticatedAppAtsRoute: typeof AuthenticatedAppAtsRoute
+  AuthenticatedAppAtsHistoryRoute: typeof AuthenticatedAppAtsHistoryRoute
   AuthenticatedAppBuilderRoute: typeof AuthenticatedAppBuilderRoute
+  AuthenticatedAppCvHistoryRoute: typeof AuthenticatedAppCvHistoryRoute
+  AuthenticatedAppHelpRoute: typeof AuthenticatedAppHelpRoute
+  AuthenticatedAppProfileRoute: typeof AuthenticatedAppProfileRoute
   AuthenticatedAppScreeningRoute: typeof AuthenticatedAppScreeningRoute
   AuthenticatedAppTemplatesRoute: typeof AuthenticatedAppTemplatesRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
@@ -233,7 +315,11 @@ interface AuthenticatedAppRouteChildren {
 
 const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppAtsRoute: AuthenticatedAppAtsRoute,
+  AuthenticatedAppAtsHistoryRoute: AuthenticatedAppAtsHistoryRoute,
   AuthenticatedAppBuilderRoute: AuthenticatedAppBuilderRoute,
+  AuthenticatedAppCvHistoryRoute: AuthenticatedAppCvHistoryRoute,
+  AuthenticatedAppHelpRoute: AuthenticatedAppHelpRoute,
+  AuthenticatedAppProfileRoute: AuthenticatedAppProfileRoute,
   AuthenticatedAppScreeningRoute: AuthenticatedAppScreeningRoute,
   AuthenticatedAppTemplatesRoute: AuthenticatedAppTemplatesRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
