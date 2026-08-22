@@ -41,19 +41,26 @@ export type AttemptResult = {
 };
 
 
-export function scoreCategory(score: number) {
+const SUBJECT: Record<string, string> = {
+  numerik: "numerik",
+  logika: "logika dan penalaran",
+  verbal: "verbal",
+};
+
+export function scoreCategory(score: number, category = "numerik") {
+  const subject = SUBJECT[category] ?? "Anda";
   if (score >= 90)
     return {
       label: "Sangat Baik 🔥",
       description:
-        "Kemampuan numerik Anda sangat baik. Anda sudah memiliki dasar yang kuat untuk menghadapi tes kemampuan numerik dalam proses seleksi kerja.",
+        `Kemampuan ${subject} Anda sangat baik. Anda mampu memahami soal dengan cepat dan menarik kesimpulan dengan tepat.`,
       tone: "success" as const,
     };
   if (score >= 75)
     return {
       label: "Baik 👍",
       description:
-        "Kemampuan numerik Anda sudah cukup baik. Tetap lakukan latihan pada jenis soal yang masih sering salah.",
+        `Kemampuan ${subject} Anda sudah baik. Pelajari kembali jenis soal yang masih sering salah.`,
       tone: "success" as const,
     };
   if (score >= 60)

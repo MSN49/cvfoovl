@@ -44,7 +44,15 @@ import { cn } from "@/lib/utils";
 
 const LETTERS: Choice[] = ["A", "B", "C", "D"];
 
-export function PsikotesRunner({ category, testName }: { category: string; testName: string }) {
+export function PsikotesRunner({
+  category,
+  testName,
+  durationMinutes = 50,
+}: {
+  category: string;
+  testName: string;
+  durationMinutes?: number;
+}) {
   const getSession = useServerFn(psikotesGetSession);
   const start = useServerFn(psikotesStart);
   const finish = useServerFn(psikotesFinish);
@@ -119,7 +127,8 @@ export function PsikotesRunner({ category, testName }: { category: string; testN
     );
   }
 
-  if (phase === "intro") return <Instructions testName={testName} onStart={beginTest} loading={starting} />;
+  if (phase === "intro")
+    return <Instructions testName={testName} durationMinutes={durationMinutes} onStart={beginTest} loading={starting} />;
 
   if (phase === "test" && attempt)
     return <TestRunner attempt={attempt} testName={testName} onFinish={completeTest} />;
@@ -137,7 +146,18 @@ export function PsikotesRunner({ category, testName }: { category: string; testN
   return null;
 }
 
-function Instructions({ testName, onStart, loading }: { testName: string; onStart: () => void; loading: boolean }) {
+function Instructions({
+  testName,
+  durationMinutes,
+  onStart,
+  loading,
+}: {
+  testName: string;
+  durationMinutes: number;
+  onStart: () => void;
+  loading: boolean;
+}) {
+  const perQuestion = Math.round((durationMinutes * 60) / 50);
   return (
     <div className="mx-auto max-w-2xl animate-rise">
       <Link to="/app/psikotes" className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
@@ -149,8 +169,8 @@ function Instructions({ testName, onStart, loading }: { testName: string; onStar
         <ul className="mt-5 space-y-2 text-sm">
           {[
             "Jumlah soal: 50 soal",
-            "Waktu pengerjaan: 50 menit",
-            "Rata-rata waktu: 1 menit per soal",
+            `Waktu pengerjaan: ${durationMinutes} menit`,
+            `Rata-rata waktu: sekitar ${perQuestion} detik per soal`,
             "Setiap soal memiliki 4 pilihan jawaban",
             "Pilih jawaban yang menurut Anda paling benar",
             "Anda dapat berpindah ke soal berikutnya atau sebelumnya",
@@ -463,7 +483,7 @@ function ResultView({
   }
 
   const { result, review } = data;
-  const cat = scoreCategory(result.score);
+  const cat = scoreCategory(result.score, result.category);
 
   return (
     <div className="mx-auto max-w-3xl animate-rise">
