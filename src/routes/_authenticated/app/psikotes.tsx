@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Calculator, Clock, ListChecks, Sparkles, BookOpen, Lock } from "lucide-react";
+import { Calculator, Clock, ListChecks, Sparkles, BookOpen, Lock, Brain } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
