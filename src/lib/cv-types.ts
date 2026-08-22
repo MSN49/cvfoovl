@@ -86,6 +86,26 @@ export const TEMPLATES = [
     name: "Modern Professional — Lorna",
     desc: "Dua kolom, sidebar abu-abu, header gelap, timeline pengalaman",
   },
+  {
+    id: "sage",
+    name: "Modern Hijau — Sage",
+    desc: "Nuansa hijau sage, kontak pill, panel keahlian melengkung",
+  },
+  {
+    id: "mono",
+    name: "Mono Marketing",
+    desc: "Hitam putih minimalis, garis pemisah tegas, sangat ramah ATS",
+  },
+  {
+    id: "bennett",
+    name: "Bennett Sidebar",
+    desc: "Sidebar gelap dengan foto bulat dan judul bar hitam",
+  },
+  {
+    id: "samira",
+    name: "Netral Minimalis — Samira",
+    desc: "Putih bersih, nama berspasi lebar, dua kolom rapi",
+  },
 ] as const;
 
 export type TemplateId = (typeof TEMPLATES)[number]["id"];
