@@ -4,17 +4,20 @@ import type { Choice } from "./psikotes-types";
 
 export const psikotesGetSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
+  .inputValidator((input: { category: string }) => input)
+  .handler(async ({ data, context }) => {
     const { getSession } = await import("./psikotes.server");
-    return getSession(context.supabase as never);
+    return getSession(context.supabase as never, data.category);
   });
 
 export const psikotesStart = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
+  .inputValidator((input: { category: string }) => input)
+  .handler(async ({ data, context }) => {
     const { startAttempt } = await import("./psikotes.server");
-    return startAttempt(context.supabase as never, context.userId);
+    return startAttempt(context.supabase as never, context.userId, data.category);
   });
+
 
 export const psikotesSaveAnswer = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])

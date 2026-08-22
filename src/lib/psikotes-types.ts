@@ -18,6 +18,8 @@ export type ReviewQuestion = PublicQuestion & {
 
 export type AttemptState = {
   id: string;
+  category: string;
+  testName: string;
   startedAt: string;
   expiresAt: string;
   durationSeconds: number;
@@ -27,6 +29,7 @@ export type AttemptState = {
 
 export type AttemptResult = {
   id: string;
+  category: string;
   testName: string;
   score: number;
   correctCount: number;
@@ -36,6 +39,7 @@ export type AttemptResult = {
   totalQuestions: number;
   finishedAt: string;
 };
+
 
 export function scoreCategory(score: number) {
   if (score >= 90)
