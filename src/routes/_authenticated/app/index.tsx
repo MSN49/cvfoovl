@@ -57,7 +57,7 @@ function DashboardPage() {
           Buat CV yang lolos sistem ATS, ukur skornya, dan perbaiki dengan bantuan AI.
         </p>
         <Button asChild variant="secondary" className="mt-5">
-          <Link to="/app/builder" search={{ id: undefined }}>
+          <Link to="/app/builder" search={{ id: undefined, template: undefined }}>
             <Sparkles className="mr-2 size-4" /> Mulai buat CV
           </Link>
         </Button>
@@ -97,7 +97,7 @@ function DashboardPage() {
                 <li key={cv.id}>
                   <Link
                     to="/app/builder"
-                    search={{ id: cv.id }}
+                    search={{ id: cv.id, template: undefined }}
                     className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-muted"
                   >
                     <FileText className="size-4 text-primary" />

@@ -98,7 +98,7 @@ function TemplatesPage() {
         <div className="space-y-4">
           <CvPreview data={SAMPLE} template={active} className="h-[760px]" />
           <Button asChild className="w-full">
-            <Link to="/app/builder" search={{ id: undefined }}>Gunakan template ini</Link>
+            <Link to="/app/builder" search={{ id: undefined, template: undefined }}>Gunakan template ini</Link>
           </Button>
         </div>
       </div>
