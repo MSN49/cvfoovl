@@ -28,6 +28,71 @@ export const Route = createFileRoute("/_authenticated/app/psikotes-history")({
 
 const LETTERS = ["A", "B", "C", "D"] as const;
 
+function KepribadianHistory() {
+  const list = useServerFn(kepribadianHistory);
+  const getResult = useServerFn(kepribadianGetResult);
+  const [openId, setOpenId] = useState<string | null>(null);
+
+  const { data } = useQuery({
+    queryKey: ["kepribadian-history"],
+    queryFn: () => list() as Promise<KepribadianResult[]>,
+  });
+
+  const detail = useQuery({
+    queryKey: ["kepribadian-result", openId],
+    enabled: Boolean(openId),
+    queryFn: () =>
+      getResult({ data: { attemptId: openId! } }) as Promise<{
+        result: KepribadianResult;
+        review: KepribadianReviewItem[];
+      }>,
+  });
+
+  if (!data || !data.length) return null;
+
+  return (
+    <section className="mt-8">
+      <h2 className="mb-3 text-lg font-bold">Riwayat Tes Kepribadian Kerja</h2>
+      <div className="space-y-3">
+        {data.map((r) => (
+          <div key={r.id} className="card-soft p-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-semibold">{r.testName}</p>
+                <p className="text-xs text-muted-foreground">
+                  {new Date(r.finishedAt).toLocaleString("id-ID")} · {formatDuration(r.timeUsedSeconds)}
+                </p>
+              </div>
+              <Button variant="outline" size="sm" onClick={() => setOpenId(r.id)}>
+                Lihat Hasil
+              </Button>
+            </div>
+            <div className="mt-3 grid gap-1 text-xs text-muted-foreground sm:grid-cols-2">
+              <p>Kekuatan utama: {r.strengths.map((t) => t.label).join(", ")}</p>
+              <p>Area pengembangan: {r.developments.map((t) => t.label).join(", ")}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <Dialog open={Boolean(openId)} onOpenChange={(o) => !o && setOpenId(null)}>
+        <DialogContent className="max-h-[85vh] max-w-2xl overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Hasil Tes Kepribadian Kerja</DialogTitle>
+          </DialogHeader>
+          {detail.isLoading || !detail.data ? (
+            <div className="flex justify-center py-10">
+              <Loader2 className="size-6 animate-spin text-primary" />
+            </div>
+          ) : (
+            <KepribadianResultCard result={detail.data.result} review={detail.data.review} />
+          )}
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
+}
+
 function HistoryPage() {
   const list = useServerFn(psikotesHistory);
   const getResult = useServerFn(psikotesGetResult);
