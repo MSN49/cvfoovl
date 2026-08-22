@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { NUMERIK_QUESTIONS, publicQuestions } from "./psikotes-questions.server";
+import { bankPublicQuestions, getBank } from "./psikotes-bank.server";
 import type { AttemptState, Choice, ReviewQuestion } from "./psikotes-types";
 
 type DB = SupabaseClient<any, any, any>;
@@ -10,6 +10,7 @@ const DURATION = 3000;
 type Row = {
   id: string;
   user_id: string;
+  category: string;
   test_name: string;
   total_questions: number;
   duration_seconds: number;
@@ -26,34 +27,37 @@ type Row = {
   created_at: string;
 };
 
-function grade(answers: Record<string, Choice>) {
+function grade(category: string, answers: Record<string, Choice>) {
+  const questions = getBank(category).questions;
   let correct = 0;
   let wrong = 0;
   let unanswered = 0;
-  for (const q of NUMERIK_QUESTIONS) {
+  for (const q of questions) {
     const a = answers[String(q.id)];
     if (!a) unanswered += 1;
     else if (a === q.correct_answer) correct += 1;
     else wrong += 1;
   }
-  const score = Math.min(100, Math.round((correct / NUMERIK_QUESTIONS.length) * 100));
+  const score = Math.min(100, Math.round((correct / questions.length) * 100));
   return { correct, wrong, unanswered, score };
 }
 
 function toState(row: Row): AttemptState {
   return {
     id: row.id,
+    category: row.category,
+    testName: row.test_name,
     startedAt: row.started_at,
     expiresAt: row.expires_at,
     durationSeconds: row.duration_seconds,
     answers: row.answers ?? {},
-    questions: publicQuestions(),
+    questions: bankPublicQuestions(row.category),
   };
 }
 
 async function finalize(db: DB, row: Row) {
   const answers = row.answers ?? {};
-  const g = grade(answers);
+  const g = grade(row.category, answers);
   const now = new Date();
   const expires = new Date(row.expires_at);
   const end = now > expires ? expires : now;
@@ -80,11 +84,12 @@ async function finalize(db: DB, row: Row) {
   return (data as Row | null) ?? { ...row, status: "finished" };
 }
 
-export async function getSession(db: DB) {
+export async function getSession(db: DB, category: string) {
   const { data, error } = await db
     .from(TABLE)
     .select("*")
     .eq("status", "in_progress")
+    .eq("category", category)
     .order("created_at", { ascending: false })
     .limit(1);
   if (error) throw new Error(error.message);
@@ -97,8 +102,13 @@ export async function getSession(db: DB) {
   return { active: toState(row), expiredAttemptId: null };
 }
 
-export async function startAttempt(db: DB, userId: string) {
-  const { data: existing } = await db.from(TABLE).select("*").eq("status", "in_progress");
+export async function startAttempt(db: DB, userId: string, category: string) {
+  const bank = getBank(category);
+  const { data: existing } = await db
+    .from(TABLE)
+    .select("*")
+    .eq("status", "in_progress")
+    .eq("category", bank.category);
   for (const row of (existing as Row[] | null) ?? []) await finalize(db, row);
 
   const startedAt = new Date();
@@ -107,9 +117,9 @@ export async function startAttempt(db: DB, userId: string) {
     .from(TABLE)
     .insert({
       user_id: userId,
-      category: "numerik",
-      test_name: "Tes Kemampuan Numerik",
-      total_questions: NUMERIK_QUESTIONS.length,
+      category: bank.category,
+      test_name: bank.testName,
+      total_questions: bank.questions.length,
       duration_seconds: DURATION,
       started_at: startedAt.toISOString(),
       expires_at: expiresAt.toISOString(),
@@ -148,6 +158,7 @@ export async function finishAttempt(db: DB, attemptId: string) {
 function resultOf(row: Row) {
   return {
     id: row.id,
+    category: row.category,
     testName: row.test_name,
     score: row.score ?? 0,
     correctCount: row.correct_count ?? 0,
@@ -165,7 +176,7 @@ export async function getResult(db: DB, attemptId: string) {
   let row = data as Row;
   if (row.status === "in_progress") row = await finalize(db, row);
   const answers = row.answers ?? {};
-  const review: ReviewQuestion[] = NUMERIK_QUESTIONS.map((q) => {
+  const review: ReviewQuestion[] = getBank(row.category).questions.map((q) => {
     const userAnswer = (answers[String(q.id)] as Choice | undefined) ?? null;
     return {
       id: q.id,
