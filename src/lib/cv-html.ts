@@ -157,6 +157,10 @@ function period(a: string, b: string, current?: boolean) {
 
 export function buildCvHtml(cv: CvData, template: TemplateId | string): string {
   if (template === "lorna") return buildLornaHtml(cv);
+  if (template === "sage") return buildSageHtml(cv);
+  if (template === "mono") return buildMonoHtml(cv);
+  if (template === "bennett") return buildBennettHtml(cv);
+  if (template === "samira") return buildSamiraHtml(cv);
   const t = THEMES[template] ?? THEMES['modern']!;
   const p = cv.personal;
   const contacts = [p.email, p.phone, p.address, p.linkedin, p.portfolio, p.website].filter(Boolean);
