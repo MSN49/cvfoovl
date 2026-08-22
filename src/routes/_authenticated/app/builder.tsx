@@ -40,6 +40,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 export const Route = createFileRoute("/_authenticated/app/builder")({
   validateSearch: (search: Record<string, unknown>) => ({
     id: typeof search['id'] === "string" ? search['id'] : undefined,
+    template:
+      typeof search['template'] === "string" && TEMPLATES.some((t) => t.id === search['template'])
+        ? (search['template'] as TemplateId)
+        : undefined,
   }),
   head: () => ({
     meta: [
