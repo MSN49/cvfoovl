@@ -81,6 +81,11 @@ export const TEMPLATES = [
   { id: "minimal", name: "Minimal", desc: "Ruang putih maksimal" },
   { id: "harvard", name: "Harvard Style", desc: "Format akademik klasik" },
   { id: "creative", name: "Creative", desc: "Aksen hijau, tetap ramah ATS" },
+  {
+    id: "lorna",
+    name: "Modern Professional — Lorna",
+    desc: "Dua kolom, sidebar abu-abu, header gelap, timeline pengalaman",
+  },
 ] as const;
 
 export type TemplateId = (typeof TEMPLATES)[number]["id"];

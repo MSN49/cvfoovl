@@ -1,4 +1,5 @@
 import type { CvData, TemplateId } from "./cv-types";
+import { buildLornaHtml } from "./cv-template-lorna";
 
 const esc = (s: string) =>
   String(s ?? "")
@@ -149,6 +150,7 @@ function period(a: string, b: string, current?: boolean) {
 }
 
 export function buildCvHtml(cv: CvData, template: TemplateId | string): string {
+  if (template === "lorna") return buildLornaHtml(cv);
   const t = THEMES[template] ?? THEMES['modern']!;
   const p = cv.personal;
   const contacts = [p.email, p.phone, p.address, p.linkedin, p.portfolio, p.website].filter(Boolean);
