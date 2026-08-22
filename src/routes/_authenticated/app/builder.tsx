@@ -117,7 +117,7 @@ function BuilderPage() {
           const { data, error } = await supabase.from("cvs").insert(payload).select("id").single();
           if (error) throw error;
           setCvId(data.id);
-          navigate({ to: "/app/builder", search: { id: data.id }, replace: true });
+          navigate({ to: "/app/builder", search: { id: data.id, template: undefined }, replace: true });
         }
         dirty.current = false;
         if (!silent) toast.success("CV tersimpan.");
