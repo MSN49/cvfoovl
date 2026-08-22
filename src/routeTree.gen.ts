@@ -26,6 +26,7 @@ import { Route as AuthenticatedAppPsikotesRouteImport } from './routes/_authenti
 import { Route as AuthenticatedAppPsikotesHistoryRouteImport } from './routes/_authenticated/app/psikotes-history'
 import { Route as AuthenticatedAppPsikotesLogikaRouteImport } from './routes/_authenticated/app/psikotes-logika'
 import { Route as AuthenticatedAppPsikotesNumerikRouteImport } from './routes/_authenticated/app/psikotes-numerik'
+import { Route as AuthenticatedAppPsikotesVerbalRouteImport } from './routes/_authenticated/app/psikotes-verbal'
 import { Route as AuthenticatedAppScreeningRouteImport } from './routes/_authenticated/app/screening'
 import { Route as AuthenticatedAppTemplatesRouteImport } from './routes/_authenticated/app/templates'
 
@@ -119,6 +120,12 @@ const AuthenticatedAppPsikotesNumerikRoute =
     path: '/psikotes-numerik',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const AuthenticatedAppPsikotesVerbalRoute =
+  AuthenticatedAppPsikotesVerbalRouteImport.update({
+    id: '/psikotes-verbal',
+    path: '/psikotes-verbal',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 const AuthenticatedAppScreeningRoute =
   AuthenticatedAppScreeningRouteImport.update({
     id: '/screening',
@@ -148,6 +155,7 @@ export interface FileRoutesByFullPath {
   '/app/psikotes-history': typeof AuthenticatedAppPsikotesHistoryRoute
   '/app/psikotes-logika': typeof AuthenticatedAppPsikotesLogikaRoute
   '/app/psikotes-numerik': typeof AuthenticatedAppPsikotesNumerikRoute
+  '/app/psikotes-verbal': typeof AuthenticatedAppPsikotesVerbalRoute
   '/app/screening': typeof AuthenticatedAppScreeningRoute
   '/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/app/': typeof AuthenticatedAppIndexRoute
@@ -167,6 +175,7 @@ export interface FileRoutesByTo {
   '/app/psikotes-history': typeof AuthenticatedAppPsikotesHistoryRoute
   '/app/psikotes-logika': typeof AuthenticatedAppPsikotesLogikaRoute
   '/app/psikotes-numerik': typeof AuthenticatedAppPsikotesNumerikRoute
+  '/app/psikotes-verbal': typeof AuthenticatedAppPsikotesVerbalRoute
   '/app/screening': typeof AuthenticatedAppScreeningRoute
   '/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/app': typeof AuthenticatedAppIndexRoute
@@ -189,6 +198,7 @@ export interface FileRoutesById {
   '/_authenticated/app/psikotes-history': typeof AuthenticatedAppPsikotesHistoryRoute
   '/_authenticated/app/psikotes-logika': typeof AuthenticatedAppPsikotesLogikaRoute
   '/_authenticated/app/psikotes-numerik': typeof AuthenticatedAppPsikotesNumerikRoute
+  '/_authenticated/app/psikotes-verbal': typeof AuthenticatedAppPsikotesVerbalRoute
   '/_authenticated/app/screening': typeof AuthenticatedAppScreeningRoute
   '/_authenticated/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
@@ -211,6 +221,7 @@ export interface FileRouteTypes {
     | '/app/psikotes-history'
     | '/app/psikotes-logika'
     | '/app/psikotes-numerik'
+    | '/app/psikotes-verbal'
     | '/app/screening'
     | '/app/templates'
     | '/app/'
@@ -230,6 +241,7 @@ export interface FileRouteTypes {
     | '/app/psikotes-history'
     | '/app/psikotes-logika'
     | '/app/psikotes-numerik'
+    | '/app/psikotes-verbal'
     | '/app/screening'
     | '/app/templates'
     | '/app'
@@ -251,6 +263,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/psikotes-history'
     | '/_authenticated/app/psikotes-logika'
     | '/_authenticated/app/psikotes-numerik'
+    | '/_authenticated/app/psikotes-verbal'
     | '/_authenticated/app/screening'
     | '/_authenticated/app/templates'
     | '/_authenticated/app/'
@@ -383,6 +396,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppPsikotesNumerikRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/psikotes-verbal': {
+      id: '/_authenticated/app/psikotes-verbal'
+      path: '/psikotes-verbal'
+      fullPath: '/app/psikotes-verbal'
+      preLoaderRoute: typeof AuthenticatedAppPsikotesVerbalRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/app/screening': {
       id: '/_authenticated/app/screening'
       path: '/screening'
@@ -412,6 +432,7 @@ interface AuthenticatedAppRouteChildren {
   AuthenticatedAppPsikotesHistoryRoute: typeof AuthenticatedAppPsikotesHistoryRoute
   AuthenticatedAppPsikotesLogikaRoute: typeof AuthenticatedAppPsikotesLogikaRoute
   AuthenticatedAppPsikotesNumerikRoute: typeof AuthenticatedAppPsikotesNumerikRoute
+  AuthenticatedAppPsikotesVerbalRoute: typeof AuthenticatedAppPsikotesVerbalRoute
   AuthenticatedAppScreeningRoute: typeof AuthenticatedAppScreeningRoute
   AuthenticatedAppTemplatesRoute: typeof AuthenticatedAppTemplatesRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
@@ -429,6 +450,7 @@ const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppPsikotesHistoryRoute: AuthenticatedAppPsikotesHistoryRoute,
   AuthenticatedAppPsikotesLogikaRoute: AuthenticatedAppPsikotesLogikaRoute,
   AuthenticatedAppPsikotesNumerikRoute: AuthenticatedAppPsikotesNumerikRoute,
+  AuthenticatedAppPsikotesVerbalRoute: AuthenticatedAppPsikotesVerbalRoute,
   AuthenticatedAppScreeningRoute: AuthenticatedAppScreeningRoute,
   AuthenticatedAppTemplatesRoute: AuthenticatedAppTemplatesRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,

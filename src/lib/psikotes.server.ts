@@ -5,7 +5,6 @@ import type { AttemptState, Choice, ReviewQuestion } from "./psikotes-types";
 type DB = SupabaseClient<any, any, any>;
 
 const TABLE = "psikotes_attempts";
-const DURATION = 3000;
 
 type Row = {
   id: string;
@@ -112,7 +111,7 @@ export async function startAttempt(db: DB, userId: string, category: string) {
   for (const row of (existing as Row[] | null) ?? []) await finalize(db, row);
 
   const startedAt = new Date();
-  const expiresAt = new Date(startedAt.getTime() + DURATION * 1000);
+  const expiresAt = new Date(startedAt.getTime() + bank.durationSeconds * 1000);
   const { data, error } = await db
     .from(TABLE)
     .insert({
@@ -120,7 +119,7 @@ export async function startAttempt(db: DB, userId: string, category: string) {
       category: bank.category,
       test_name: bank.testName,
       total_questions: bank.questions.length,
-      duration_seconds: DURATION,
+      duration_seconds: bank.durationSeconds,
       started_at: startedAt.toISOString(),
       expires_at: expiresAt.toISOString(),
       status: "in_progress",
