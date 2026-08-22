@@ -14,6 +14,8 @@ import {
   ShieldCheck,
   LogOut,
   Menu,
+  Brain,
+  BarChart3,
   Loader2,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
