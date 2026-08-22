@@ -64,7 +64,7 @@ function CvHistoryPage() {
           <p className="mt-1 text-sm text-muted-foreground">Semua CV Anda tersimpan otomatis di sini.</p>
         </div>
         <Button asChild>
-          <Link to="/app/builder">Buat CV baru</Link>
+          <Link to="/app/builder" search={{ id: undefined }}>Buat CV baru</Link>
         </Button>
       </header>
 
@@ -102,7 +102,7 @@ function CvHistoryPage() {
         <div className="card-soft p-10 text-center">
           <p className="text-sm text-muted-foreground">Belum ada CV tersimpan.</p>
           <Button asChild className="mt-4">
-            <Link to="/app/builder">Buat CV pertama</Link>
+            <Link to="/app/builder" search={{ id: undefined }}>Buat CV pertama</Link>
           </Button>
         </div>
       )}
