@@ -38,60 +38,111 @@ function PsikotesPage() {
       </header>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <section className="card-soft p-6 lg:col-span-2">
-          <div className="flex items-start gap-4">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
-              <Calculator className="size-6" />
-            </span>
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-bold">🔢 Tes Kemampuan Numerik</h2>
-                <Badge className="bg-success/15 text-success hover:bg-success/15">Tersedia</Badge>
-              </div>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Latih kemampuan berhitung, analisis angka, deret angka, persentase, perbandingan, rata-rata,
-                kecepatan, laba rugi, dan logika numerik yang sering muncul dalam tes psikotes kerja.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            {INFO.map((i) => {
-              const Icon = i.icon;
-              return (
-                <div key={i.label} className="flex items-center gap-3 rounded-lg bg-muted p-3">
-                  <Icon className="size-4 shrink-0 text-primary" />
-                  <div className="min-w-0">
-                    <p className="text-xs text-muted-foreground">{i.label}</p>
-                    <p className="truncate text-sm font-semibold">{i.value}</p>
-                  </div>
+        <div className="space-y-4 lg:col-span-2">
+          <section className="card-soft p-6">
+            <div className="flex items-start gap-4">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                <Calculator className="size-6" />
+              </span>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-lg font-bold">🔢 Tes Kemampuan Numerik</h2>
+                  <Badge className="bg-success/15 text-success hover:bg-success/15">Tersedia</Badge>
                 </div>
-              );
-            })}
-          </div>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Latih kemampuan berhitung, analisis angka, deret angka, persentase, perbandingan, rata-rata,
+                  kecepatan, laba rugi, dan logika numerik yang sering muncul dalam tes psikotes kerja.
+                </p>
+              </div>
+            </div>
 
-          <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
-            <li>• Sistem penilaian otomatis</li>
-            <li>• Progress dan jawaban tersimpan otomatis</li>
-            <li>• Bisa diulang kapan saja, hasil tersimpan di riwayat</li>
-          </ul>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              {INFO.map((i) => {
+                const Icon = i.icon;
+                return (
+                  <div key={i.label} className="flex items-center gap-3 rounded-lg bg-muted p-3">
+                    <Icon className="size-4 shrink-0 text-primary" />
+                    <div className="min-w-0">
+                      <p className="text-xs text-muted-foreground">{i.label}</p>
+                      <p className="truncate text-sm font-semibold">{i.value}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
 
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <Link to="/app/psikotes-numerik">Mulai Latihan Sekarang</Link>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link to="/app/psikotes-history">Riwayat Latihan Saya</Link>
-            </Button>
-          </div>
-        </section>
+            <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
+              <li>• Sistem penilaian otomatis</li>
+              <li>• Progress dan jawaban tersimpan otomatis</li>
+              <li>• Bisa diulang kapan saja, hasil tersimpan di riwayat</li>
+            </ul>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <Link to="/app/psikotes-numerik">Mulai Latihan Sekarang</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link to="/app/psikotes-history">Riwayat Latihan Saya</Link>
+              </Button>
+            </div>
+          </section>
+
+          <section className="card-soft p-6">
+            <div className="flex items-start gap-4">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-success/15 text-success">
+                <Brain className="size-6" />
+              </span>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-lg font-bold">🧠 Tes Logika dan Penalaran</h2>
+                  <Badge className="bg-success/15 text-success hover:bg-success/15">Tersedia</Badge>
+                </div>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Latih kemampuan berpikir logis, menganalisis informasi, memahami hubungan antarpernyataan,
+                  menentukan kesimpulan, mengurutkan posisi, dan memecahkan masalah seperti yang sering muncul dalam
+                  proses seleksi kerja.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              {INFO.map((i) => {
+                const Icon = i.icon;
+                return (
+                  <div key={i.label} className="flex items-center gap-3 rounded-lg bg-muted p-3">
+                    <Icon className="size-4 shrink-0 text-success" />
+                    <div className="min-w-0">
+                      <p className="text-xs text-muted-foreground">{i.label}</p>
+                      <p className="truncate text-sm font-semibold">{i.value}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
+              <li>• Silogisme, analogi, urutan, dan analisis data</li>
+              <li>• Sistem penilaian otomatis dan pembahasan lengkap</li>
+              <li>• Timer 50 menit yang tetap berjalan meski halaman direfresh</li>
+            </ul>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <Link to="/app/psikotes-logika">Mulai Latihan</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link to="/app/psikotes-history">Riwayat Latihan Saya</Link>
+              </Button>
+            </div>
+          </section>
+        </div>
 
         <aside className="space-y-4">
           <div className="card-soft p-5">
             <h3 className="text-sm font-bold">Kategori lainnya</h3>
             <p className="mt-1 text-xs text-muted-foreground">Segera hadir</p>
             <div className="mt-3 space-y-2">
-              {["🧠 Tes Logika Penalaran", "🔤 Tes Verbal", "🧩 Tes Gambar & Spasial", "👤 Tes Kepribadian"].map((t) => (
+              {["🔤 Tes Verbal", "🧩 Tes Gambar & Spasial", "👤 Tes Kepribadian"].map((t) => (
                 <div
                   key={t}
                   className="flex items-center justify-between rounded-lg border border-dashed px-3 py-2 text-sm text-muted-foreground"
@@ -104,6 +155,7 @@ function PsikotesPage() {
           </div>
         </aside>
       </div>
+
     </div>
   );
 }
