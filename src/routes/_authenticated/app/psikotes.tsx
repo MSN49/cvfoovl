@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Calculator, Clock, ListChecks, Sparkles, BookOpen, Lock, Brain } from "lucide-react";
+import { Calculator, Clock, ListChecks, Sparkles, BookOpen, Lock, Brain, Languages } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -19,6 +19,13 @@ export const Route = createFileRoute("/_authenticated/app/psikotes")({
   }),
   component: PsikotesPage,
 });
+
+const VERBAL_INFO = [
+  { icon: ListChecks, label: "Jumlah soal", value: "50 Soal" },
+  { icon: Clock, label: "Waktu pengerjaan", value: "30 Menit" },
+  { icon: Sparkles, label: "Tingkat kesulitan", value: "Mudah – Menengah" },
+  { icon: BookOpen, label: "Pembahasan", value: "Tersedia setelah tes" },
+];
 
 const INFO = [
   { icon: ListChecks, label: "Jumlah soal", value: "50 Soal" },
@@ -135,6 +142,54 @@ function PsikotesPage() {
               </Button>
             </div>
           </section>
+
+          <section className="card-soft p-6">
+            <div className="flex items-start gap-4">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                <Languages className="size-6" />
+              </span>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-lg font-bold">🔤 Tes Kemampuan Verbal</h2>
+                  <Badge className="bg-success/15 text-success hover:bg-success/15">Tersedia</Badge>
+                </div>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Latih kemampuan memahami kata, mencari sinonim dan antonim, memahami hubungan kata, analogi,
+                  melengkapi kalimat, memahami bacaan, dan menarik kesimpulan dari sebuah pernyataan.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              {VERBAL_INFO.map((i) => {
+                const Icon = i.icon;
+                return (
+                  <div key={i.label} className="flex items-center gap-3 rounded-lg bg-muted p-3">
+                    <Icon className="size-4 shrink-0 text-primary" />
+                    <div className="min-w-0">
+                      <p className="text-xs text-muted-foreground">{i.label}</p>
+                      <p className="truncate text-sm font-semibold">{i.value}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
+              <li>• Sinonim, antonim, analogi, melengkapi kalimat, dan pemahaman bacaan</li>
+              <li>• Sistem penilaian otomatis dan pembahasan lengkap</li>
+              <li>• Timer 30 menit yang tetap berjalan meski halaman direfresh</li>
+            </ul>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <Link to="/app/psikotes-verbal">Mulai Latihan</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link to="/app/psikotes-history">Riwayat Latihan Saya</Link>
+              </Button>
+            </div>
+          </section>
         </div>
 
         <aside className="space-y-4">
@@ -142,7 +197,7 @@ function PsikotesPage() {
             <h3 className="text-sm font-bold">Kategori lainnya</h3>
             <p className="mt-1 text-xs text-muted-foreground">Segera hadir</p>
             <div className="mt-3 space-y-2">
-              {["🔤 Tes Verbal", "🧩 Tes Gambar & Spasial", "👤 Tes Kepribadian"].map((t) => (
+              {["🧩 Tes Gambar & Spasial", "👤 Tes Kepribadian"].map((t) => (
                 <div
                   key={t}
                   className="flex items-center justify-between rounded-lg border border-dashed px-3 py-2 text-sm text-muted-foreground"
