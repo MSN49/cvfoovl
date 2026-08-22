@@ -5,7 +5,6 @@ import type { AttemptState, Choice, ReviewQuestion } from "./psikotes-types";
 type DB = SupabaseClient<any, any, any>;
 
 const TABLE = "psikotes_attempts";
-const DURATION = 3000;
 
 type Row = {
   id: string;
