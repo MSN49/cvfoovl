@@ -22,6 +22,7 @@ import { Route as AuthenticatedAppBuilderRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAppCvHistoryRouteImport } from './routes/_authenticated/app/cv-history'
 import { Route as AuthenticatedAppHelpRouteImport } from './routes/_authenticated/app/help'
 import { Route as AuthenticatedAppProfileRouteImport } from './routes/_authenticated/app/profile'
+import { Route as AuthenticatedAppPsikotesRouteImport } from './routes/_authenticated/app/psikotes'
 import { Route as AuthenticatedAppScreeningRouteImport } from './routes/_authenticated/app/screening'
 import { Route as AuthenticatedAppTemplatesRouteImport } from './routes/_authenticated/app/templates'
 
@@ -91,6 +92,12 @@ const AuthenticatedAppProfileRoute = AuthenticatedAppProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const AuthenticatedAppPsikotesRoute =
+  AuthenticatedAppPsikotesRouteImport.update({
+    id: '/psikotes',
+    path: '/psikotes',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 const AuthenticatedAppScreeningRoute =
   AuthenticatedAppScreeningRouteImport.update({
     id: '/screening',
@@ -116,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/app/cv-history': typeof AuthenticatedAppCvHistoryRoute
   '/app/help': typeof AuthenticatedAppHelpRoute
   '/app/profile': typeof AuthenticatedAppProfileRoute
+  '/app/psikotes': typeof AuthenticatedAppPsikotesRoute
   '/app/screening': typeof AuthenticatedAppScreeningRoute
   '/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/app/': typeof AuthenticatedAppIndexRoute
@@ -131,6 +139,7 @@ export interface FileRoutesByTo {
   '/app/cv-history': typeof AuthenticatedAppCvHistoryRoute
   '/app/help': typeof AuthenticatedAppHelpRoute
   '/app/profile': typeof AuthenticatedAppProfileRoute
+  '/app/psikotes': typeof AuthenticatedAppPsikotesRoute
   '/app/screening': typeof AuthenticatedAppScreeningRoute
   '/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/app': typeof AuthenticatedAppIndexRoute
@@ -149,6 +158,7 @@ export interface FileRoutesById {
   '/_authenticated/app/cv-history': typeof AuthenticatedAppCvHistoryRoute
   '/_authenticated/app/help': typeof AuthenticatedAppHelpRoute
   '/_authenticated/app/profile': typeof AuthenticatedAppProfileRoute
+  '/_authenticated/app/psikotes': typeof AuthenticatedAppPsikotesRoute
   '/_authenticated/app/screening': typeof AuthenticatedAppScreeningRoute
   '/_authenticated/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
@@ -167,6 +177,7 @@ export interface FileRouteTypes {
     | '/app/cv-history'
     | '/app/help'
     | '/app/profile'
+    | '/app/psikotes'
     | '/app/screening'
     | '/app/templates'
     | '/app/'
@@ -182,6 +193,7 @@ export interface FileRouteTypes {
     | '/app/cv-history'
     | '/app/help'
     | '/app/profile'
+    | '/app/psikotes'
     | '/app/screening'
     | '/app/templates'
     | '/app'
@@ -199,6 +211,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/cv-history'
     | '/_authenticated/app/help'
     | '/_authenticated/app/profile'
+    | '/_authenticated/app/psikotes'
     | '/_authenticated/app/screening'
     | '/_authenticated/app/templates'
     | '/_authenticated/app/'
@@ -303,6 +316,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppProfileRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/psikotes': {
+      id: '/_authenticated/app/psikotes'
+      path: '/psikotes'
+      fullPath: '/app/psikotes'
+      preLoaderRoute: typeof AuthenticatedAppPsikotesRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/app/screening': {
       id: '/_authenticated/app/screening'
       path: '/screening'
@@ -328,6 +348,7 @@ interface AuthenticatedAppRouteChildren {
   AuthenticatedAppCvHistoryRoute: typeof AuthenticatedAppCvHistoryRoute
   AuthenticatedAppHelpRoute: typeof AuthenticatedAppHelpRoute
   AuthenticatedAppProfileRoute: typeof AuthenticatedAppProfileRoute
+  AuthenticatedAppPsikotesRoute: typeof AuthenticatedAppPsikotesRoute
   AuthenticatedAppScreeningRoute: typeof AuthenticatedAppScreeningRoute
   AuthenticatedAppTemplatesRoute: typeof AuthenticatedAppTemplatesRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
@@ -341,6 +362,7 @@ const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppCvHistoryRoute: AuthenticatedAppCvHistoryRoute,
   AuthenticatedAppHelpRoute: AuthenticatedAppHelpRoute,
   AuthenticatedAppProfileRoute: AuthenticatedAppProfileRoute,
+  AuthenticatedAppPsikotesRoute: AuthenticatedAppPsikotesRoute,
   AuthenticatedAppScreeningRoute: AuthenticatedAppScreeningRoute,
   AuthenticatedAppTemplatesRoute: AuthenticatedAppTemplatesRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
