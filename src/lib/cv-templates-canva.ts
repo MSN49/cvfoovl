@@ -94,8 +94,9 @@ export function buildSageHtml(cv: CvData): string {
     </div>`;
 
   const css = `
-  body { margin:0; background:#e7efe2; color:#24402f; font-family:'Helvetica Neue', Arial, sans-serif; font-size:8.8pt; line-height:1.5; }
-  .sheet { min-height:297mm; padding:16mm 12mm 14mm; }
+  html, body { background:#e7efe2; }
+  body { margin:0; color:#24402f; font-family:'Helvetica Neue', Arial, sans-serif; font-size:8.8pt; line-height:1.5; }
+  .sheet { min-height:297mm; background:#e7efe2; padding:16mm 12mm 14mm; }
   .top { display:flex; flex-wrap:wrap; gap:8px; border-bottom:1px solid #b8ccb4; padding-bottom:12px; margin-bottom:16px; }
   .pill { display:inline-flex; align-items:center; gap:6px; border:1px solid #6f8f77; border-radius:999px; padding:4px 12px; font-size:8pt; }
   .ic { width:14px; height:14px; border-radius:50%; background:#24402f; display:inline-flex; align-items:center; justify-content:center; }
