@@ -1,5 +1,11 @@
 import type { CvData, TemplateId } from "./cv-types";
 import { buildLornaHtml } from "./cv-template-lorna";
+import {
+  buildSageHtml,
+  buildMonoHtml,
+  buildBennettHtml,
+  buildSamiraHtml,
+} from "./cv-templates-canva";
 
 const esc = (s: string) =>
   String(s ?? "")
