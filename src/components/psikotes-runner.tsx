@@ -447,6 +447,8 @@ function ResultView({
 }) {
   const navigate = useNavigate();
   const [showReview, setShowReview] = useState(false);
+  const [filter, setFilter] = useState<"semua" | "benar" | "salah" | "kosong">("semua");
+
   const { data, isLoading } = useQuery({
     queryKey: ["psikotes-result", attemptId],
     queryFn: () => getResult({ data: { attemptId } }) as Promise<{ result: AttemptResult; review: ReviewQuestion[] }>,
