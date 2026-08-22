@@ -23,6 +23,7 @@ import { Route as AuthenticatedAppCvHistoryRouteImport } from './routes/_authent
 import { Route as AuthenticatedAppHelpRouteImport } from './routes/_authenticated/app/help'
 import { Route as AuthenticatedAppProfileRouteImport } from './routes/_authenticated/app/profile'
 import { Route as AuthenticatedAppPsikotesRouteImport } from './routes/_authenticated/app/psikotes'
+import { Route as AuthenticatedAppPsikotesNumerikRouteImport } from './routes/_authenticated/app/psikotes-numerik'
 import { Route as AuthenticatedAppScreeningRouteImport } from './routes/_authenticated/app/screening'
 import { Route as AuthenticatedAppTemplatesRouteImport } from './routes/_authenticated/app/templates'
 
@@ -98,6 +99,12 @@ const AuthenticatedAppPsikotesRoute =
     path: '/psikotes',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const AuthenticatedAppPsikotesNumerikRoute =
+  AuthenticatedAppPsikotesNumerikRouteImport.update({
+    id: '/psikotes-numerik',
+    path: '/psikotes-numerik',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 const AuthenticatedAppScreeningRoute =
   AuthenticatedAppScreeningRouteImport.update({
     id: '/screening',
@@ -124,6 +131,7 @@ export interface FileRoutesByFullPath {
   '/app/help': typeof AuthenticatedAppHelpRoute
   '/app/profile': typeof AuthenticatedAppProfileRoute
   '/app/psikotes': typeof AuthenticatedAppPsikotesRoute
+  '/app/psikotes-numerik': typeof AuthenticatedAppPsikotesNumerikRoute
   '/app/screening': typeof AuthenticatedAppScreeningRoute
   '/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/app/': typeof AuthenticatedAppIndexRoute
@@ -140,6 +148,7 @@ export interface FileRoutesByTo {
   '/app/help': typeof AuthenticatedAppHelpRoute
   '/app/profile': typeof AuthenticatedAppProfileRoute
   '/app/psikotes': typeof AuthenticatedAppPsikotesRoute
+  '/app/psikotes-numerik': typeof AuthenticatedAppPsikotesNumerikRoute
   '/app/screening': typeof AuthenticatedAppScreeningRoute
   '/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/app': typeof AuthenticatedAppIndexRoute
@@ -159,6 +168,7 @@ export interface FileRoutesById {
   '/_authenticated/app/help': typeof AuthenticatedAppHelpRoute
   '/_authenticated/app/profile': typeof AuthenticatedAppProfileRoute
   '/_authenticated/app/psikotes': typeof AuthenticatedAppPsikotesRoute
+  '/_authenticated/app/psikotes-numerik': typeof AuthenticatedAppPsikotesNumerikRoute
   '/_authenticated/app/screening': typeof AuthenticatedAppScreeningRoute
   '/_authenticated/app/templates': typeof AuthenticatedAppTemplatesRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
@@ -178,6 +188,7 @@ export interface FileRouteTypes {
     | '/app/help'
     | '/app/profile'
     | '/app/psikotes'
+    | '/app/psikotes-numerik'
     | '/app/screening'
     | '/app/templates'
     | '/app/'
@@ -194,6 +205,7 @@ export interface FileRouteTypes {
     | '/app/help'
     | '/app/profile'
     | '/app/psikotes'
+    | '/app/psikotes-numerik'
     | '/app/screening'
     | '/app/templates'
     | '/app'
@@ -212,6 +224,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/help'
     | '/_authenticated/app/profile'
     | '/_authenticated/app/psikotes'
+    | '/_authenticated/app/psikotes-numerik'
     | '/_authenticated/app/screening'
     | '/_authenticated/app/templates'
     | '/_authenticated/app/'
@@ -323,6 +336,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppPsikotesRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/psikotes-numerik': {
+      id: '/_authenticated/app/psikotes-numerik'
+      path: '/psikotes-numerik'
+      fullPath: '/app/psikotes-numerik'
+      preLoaderRoute: typeof AuthenticatedAppPsikotesNumerikRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/app/screening': {
       id: '/_authenticated/app/screening'
       path: '/screening'
@@ -349,6 +369,7 @@ interface AuthenticatedAppRouteChildren {
   AuthenticatedAppHelpRoute: typeof AuthenticatedAppHelpRoute
   AuthenticatedAppProfileRoute: typeof AuthenticatedAppProfileRoute
   AuthenticatedAppPsikotesRoute: typeof AuthenticatedAppPsikotesRoute
+  AuthenticatedAppPsikotesNumerikRoute: typeof AuthenticatedAppPsikotesNumerikRoute
   AuthenticatedAppScreeningRoute: typeof AuthenticatedAppScreeningRoute
   AuthenticatedAppTemplatesRoute: typeof AuthenticatedAppTemplatesRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
@@ -363,6 +384,7 @@ const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppHelpRoute: AuthenticatedAppHelpRoute,
   AuthenticatedAppProfileRoute: AuthenticatedAppProfileRoute,
   AuthenticatedAppPsikotesRoute: AuthenticatedAppPsikotesRoute,
+  AuthenticatedAppPsikotesNumerikRoute: AuthenticatedAppPsikotesNumerikRoute,
   AuthenticatedAppScreeningRoute: AuthenticatedAppScreeningRoute,
   AuthenticatedAppTemplatesRoute: AuthenticatedAppTemplatesRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
