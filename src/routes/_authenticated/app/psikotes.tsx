@@ -1,0 +1,109 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Calculator, Clock, ListChecks, Sparkles, BookOpen, Lock } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+
+export const Route = createFileRoute("/_authenticated/app/psikotes")({
+  head: () => ({
+    meta: [
+      { title: "Latihan Psikotes Kerja — FoovlCV AI" },
+      {
+        name: "description",
+        content: "Simulasi psikotes kerja online: tes kemampuan numerik 50 soal dengan timer, penilaian otomatis, dan pembahasan.",
+      },
+      { property: "og:title", content: "Latihan Psikotes Kerja — FoovlCV AI" },
+      { property: "og:description", content: "Berlatih tes kemampuan numerik seperti psikotes kerja sungguhan." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: PsikotesPage,
+});
+
+const INFO = [
+  { icon: ListChecks, label: "Jumlah soal", value: "50 Soal" },
+  { icon: Clock, label: "Waktu pengerjaan", value: "50 Menit" },
+  { icon: Sparkles, label: "Tingkat kesulitan", value: "Mudah – Menengah" },
+  { icon: BookOpen, label: "Pembahasan", value: "Tersedia setelah tes" },
+];
+
+function PsikotesPage() {
+  return (
+    <div className="mx-auto max-w-5xl animate-rise">
+      <header className="mb-6">
+        <h1 className="text-2xl font-extrabold">Latihan Psikotes Kerja</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Berlatih menghadapi psikotes kerja sebelum mengikuti proses seleksi atau interview.
+        </p>
+      </header>
+
+      <div className="grid gap-4 lg:grid-cols-3">
+        <section className="card-soft p-6 lg:col-span-2">
+          <div className="flex items-start gap-4">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+              <Calculator className="size-6" />
+            </span>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-lg font-bold">🔢 Tes Kemampuan Numerik</h2>
+                <Badge className="bg-success/15 text-success hover:bg-success/15">Tersedia</Badge>
+              </div>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Latih kemampuan berhitung, analisis angka, deret angka, persentase, perbandingan, rata-rata,
+                kecepatan, laba rugi, dan logika numerik yang sering muncul dalam tes psikotes kerja.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            {INFO.map((i) => {
+              const Icon = i.icon;
+              return (
+                <div key={i.label} className="flex items-center gap-3 rounded-lg bg-muted p-3">
+                  <Icon className="size-4 shrink-0 text-primary" />
+                  <div className="min-w-0">
+                    <p className="text-xs text-muted-foreground">{i.label}</p>
+                    <p className="truncate text-sm font-semibold">{i.value}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
+            <li>• Sistem penilaian otomatis</li>
+            <li>• Progress dan jawaban tersimpan otomatis</li>
+            <li>• Bisa diulang kapan saja, hasil tersimpan di riwayat</li>
+          </ul>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button asChild size="lg">
+              <Link to="/app/psikotes-numerik">Mulai Latihan Sekarang</Link>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <Link to="/app/psikotes-history">Riwayat Latihan Saya</Link>
+            </Button>
+          </div>
+        </section>
+
+        <aside className="space-y-4">
+          <div className="card-soft p-5">
+            <h3 className="text-sm font-bold">Kategori lainnya</h3>
+            <p className="mt-1 text-xs text-muted-foreground">Segera hadir</p>
+            <div className="mt-3 space-y-2">
+              {["🧠 Tes Logika Penalaran", "🔤 Tes Verbal", "🧩 Tes Gambar & Spasial", "👤 Tes Kepribadian"].map((t) => (
+                <div
+                  key={t}
+                  className="flex items-center justify-between rounded-lg border border-dashed px-3 py-2 text-sm text-muted-foreground"
+                >
+                  <span>{t}</span>
+                  <Lock className="size-3.5" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
