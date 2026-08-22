@@ -277,34 +277,11 @@ function BuilderPage() {
                 <Field label="Website" value={cv.personal.website} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, website: v } }))} />
                 <Field label="Alamat" value={cv.personal.address} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, address: v } }))} />
                 <div className="sm:col-span-2">
-                  <Label className="mb-2 block">Foto (opsional, hindari untuk CV ATS)</Label>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="text-sm"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (!file) return;
-                      if (file.size > 2 * 1024 * 1024) {
-                        toast.error("Ukuran foto maksimal 2 MB.");
-                        return;
-                      }
-                      const reader = new FileReader();
-                      reader.onload = () =>
-                        update((d) => ({ ...d, personal: { ...d.personal, photo: String(reader.result) } }));
-                      reader.readAsDataURL(file);
-                    }}
+                  <Label className="mb-2 block">Foto profil (opsional, hindari untuk CV ATS murni)</Label>
+                  <PhotoUpload
+                    value={cv.personal.photo}
+                    onChange={(photo) => update((d) => ({ ...d, personal: { ...d.personal, photo } }))}
                   />
-                  {cv.personal.photo && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="mt-2"
-                      onClick={() => update((d) => ({ ...d, personal: { ...d.personal, photo: "" } }))}
-                    >
-                      Hapus foto
-                    </Button>
-                  )}
                 </div>
               </div>
             </TabsContent>
