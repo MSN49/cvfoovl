@@ -23,6 +23,7 @@ import { Route as AuthenticatedAppCvHistoryRouteImport } from './routes/_authent
 import { Route as AuthenticatedAppHelpRouteImport } from './routes/_authenticated/app/help'
 import { Route as AuthenticatedAppProfileRouteImport } from './routes/_authenticated/app/profile'
 import { Route as AuthenticatedAppPsikotesRouteImport } from './routes/_authenticated/app/psikotes'
+import { Route as AuthenticatedAppPsikotesGambarRouteImport } from './routes/_authenticated/app/psikotes-gambar'
 import { Route as AuthenticatedAppPsikotesHistoryRouteImport } from './routes/_authenticated/app/psikotes-history'
 import { Route as AuthenticatedAppPsikotesLogikaRouteImport } from './routes/_authenticated/app/psikotes-logika'
 import { Route as AuthenticatedAppPsikotesNumerikRouteImport } from './routes/_authenticated/app/psikotes-numerik'
@@ -102,6 +103,12 @@ const AuthenticatedAppPsikotesRoute =
     path: '/psikotes',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const AuthenticatedAppPsikotesGambarRoute =
+  AuthenticatedAppPsikotesGambarRouteImport.update({
+    id: '/psikotes-gambar',
+    path: '/psikotes-gambar',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 const AuthenticatedAppPsikotesHistoryRoute =
   AuthenticatedAppPsikotesHistoryRouteImport.update({
     id: '/psikotes-history',
@@ -152,6 +159,7 @@ export interface FileRoutesByFullPath {
   '/app/help': typeof AuthenticatedAppHelpRoute
   '/app/profile': typeof AuthenticatedAppProfileRoute
   '/app/psikotes': typeof AuthenticatedAppPsikotesRoute
+  '/app/psikotes-gambar': typeof AuthenticatedAppPsikotesGambarRoute
   '/app/psikotes-history': typeof AuthenticatedAppPsikotesHistoryRoute
   '/app/psikotes-logika': typeof AuthenticatedAppPsikotesLogikaRoute
   '/app/psikotes-numerik': typeof AuthenticatedAppPsikotesNumerikRoute
@@ -172,6 +180,7 @@ export interface FileRoutesByTo {
   '/app/help': typeof AuthenticatedAppHelpRoute
   '/app/profile': typeof AuthenticatedAppProfileRoute
   '/app/psikotes': typeof AuthenticatedAppPsikotesRoute
+  '/app/psikotes-gambar': typeof AuthenticatedAppPsikotesGambarRoute
   '/app/psikotes-history': typeof AuthenticatedAppPsikotesHistoryRoute
   '/app/psikotes-logika': typeof AuthenticatedAppPsikotesLogikaRoute
   '/app/psikotes-numerik': typeof AuthenticatedAppPsikotesNumerikRoute
@@ -195,6 +204,7 @@ export interface FileRoutesById {
   '/_authenticated/app/help': typeof AuthenticatedAppHelpRoute
   '/_authenticated/app/profile': typeof AuthenticatedAppProfileRoute
   '/_authenticated/app/psikotes': typeof AuthenticatedAppPsikotesRoute
+  '/_authenticated/app/psikotes-gambar': typeof AuthenticatedAppPsikotesGambarRoute
   '/_authenticated/app/psikotes-history': typeof AuthenticatedAppPsikotesHistoryRoute
   '/_authenticated/app/psikotes-logika': typeof AuthenticatedAppPsikotesLogikaRoute
   '/_authenticated/app/psikotes-numerik': typeof AuthenticatedAppPsikotesNumerikRoute
@@ -218,6 +228,7 @@ export interface FileRouteTypes {
     | '/app/help'
     | '/app/profile'
     | '/app/psikotes'
+    | '/app/psikotes-gambar'
     | '/app/psikotes-history'
     | '/app/psikotes-logika'
     | '/app/psikotes-numerik'
@@ -238,6 +249,7 @@ export interface FileRouteTypes {
     | '/app/help'
     | '/app/profile'
     | '/app/psikotes'
+    | '/app/psikotes-gambar'
     | '/app/psikotes-history'
     | '/app/psikotes-logika'
     | '/app/psikotes-numerik'
@@ -260,6 +272,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/help'
     | '/_authenticated/app/profile'
     | '/_authenticated/app/psikotes'
+    | '/_authenticated/app/psikotes-gambar'
     | '/_authenticated/app/psikotes-history'
     | '/_authenticated/app/psikotes-logika'
     | '/_authenticated/app/psikotes-numerik'
@@ -375,6 +388,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppPsikotesRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/psikotes-gambar': {
+      id: '/_authenticated/app/psikotes-gambar'
+      path: '/psikotes-gambar'
+      fullPath: '/app/psikotes-gambar'
+      preLoaderRoute: typeof AuthenticatedAppPsikotesGambarRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/app/psikotes-history': {
       id: '/_authenticated/app/psikotes-history'
       path: '/psikotes-history'
@@ -429,6 +449,7 @@ interface AuthenticatedAppRouteChildren {
   AuthenticatedAppHelpRoute: typeof AuthenticatedAppHelpRoute
   AuthenticatedAppProfileRoute: typeof AuthenticatedAppProfileRoute
   AuthenticatedAppPsikotesRoute: typeof AuthenticatedAppPsikotesRoute
+  AuthenticatedAppPsikotesGambarRoute: typeof AuthenticatedAppPsikotesGambarRoute
   AuthenticatedAppPsikotesHistoryRoute: typeof AuthenticatedAppPsikotesHistoryRoute
   AuthenticatedAppPsikotesLogikaRoute: typeof AuthenticatedAppPsikotesLogikaRoute
   AuthenticatedAppPsikotesNumerikRoute: typeof AuthenticatedAppPsikotesNumerikRoute
@@ -447,6 +468,7 @@ const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppHelpRoute: AuthenticatedAppHelpRoute,
   AuthenticatedAppProfileRoute: AuthenticatedAppProfileRoute,
   AuthenticatedAppPsikotesRoute: AuthenticatedAppPsikotesRoute,
+  AuthenticatedAppPsikotesGambarRoute: AuthenticatedAppPsikotesGambarRoute,
   AuthenticatedAppPsikotesHistoryRoute: AuthenticatedAppPsikotesHistoryRoute,
   AuthenticatedAppPsikotesLogikaRoute: AuthenticatedAppPsikotesLogikaRoute,
   AuthenticatedAppPsikotesNumerikRoute: AuthenticatedAppPsikotesNumerikRoute,

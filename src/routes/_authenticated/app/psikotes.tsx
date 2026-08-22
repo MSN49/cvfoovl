@@ -194,10 +194,23 @@ function PsikotesPage() {
 
         <aside className="space-y-4">
           <div className="card-soft p-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-sm font-bold">🧩 Tes Gambar &amp; Spasial</h3>
+              <Badge className="bg-success/15 text-success hover:bg-success/15">Tersedia</Badge>
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Soal Tes Wartegg: 8 kotak gambar, contoh referensi jawaban, tips menjawab, dan bisa diunduh PDF.
+            </p>
+            <Button asChild className="mt-3 w-full">
+              <Link to="/app/psikotes-gambar">Lihat &amp; Download Soal</Link>
+            </Button>
+          </div>
+
+          <div className="card-soft p-5">
             <h3 className="text-sm font-bold">Kategori lainnya</h3>
             <p className="mt-1 text-xs text-muted-foreground">Segera hadir</p>
             <div className="mt-3 space-y-2">
-              {["🧩 Tes Gambar & Spasial", "👤 Tes Kepribadian"].map((t) => (
+              {["👤 Tes Kepribadian"].map((t) => (
                 <div
                   key={t}
                   className="flex items-center justify-between rounded-lg border border-dashed px-3 py-2 text-sm text-muted-foreground"
