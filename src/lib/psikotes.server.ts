@@ -119,7 +119,7 @@ export async function startAttempt(db: DB, userId: string, category: string) {
       category: bank.category,
       test_name: bank.testName,
       total_questions: bank.questions.length,
-      duration_seconds: DURATION,
+      duration_seconds: bank.durationSeconds,
       started_at: startedAt.toISOString(),
       expires_at: expiresAt.toISOString(),
       status: "in_progress",
