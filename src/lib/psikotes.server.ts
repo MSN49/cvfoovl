@@ -198,6 +198,7 @@ export async function listHistory(db: DB) {
     .from(TABLE)
     .select("*")
     .eq("status", "finished")
+    .neq("category", "kepribadian")
     .order("finished_at", { ascending: false })
     .limit(50);
   if (error) throw new Error(error.message);

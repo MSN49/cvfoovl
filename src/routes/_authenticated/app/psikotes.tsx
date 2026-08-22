@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Calculator, Clock, ListChecks, Sparkles, BookOpen, Lock, Brain, Languages } from "lucide-react";
+import { Calculator, Clock, ListChecks, Sparkles, BookOpen, Brain, Languages } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -207,19 +207,17 @@ function PsikotesPage() {
           </div>
 
           <div className="card-soft p-5">
-            <h3 className="text-sm font-bold">Kategori lainnya</h3>
-            <p className="mt-1 text-xs text-muted-foreground">Segera hadir</p>
-            <div className="mt-3 space-y-2">
-              {["👤 Tes Kepribadian"].map((t) => (
-                <div
-                  key={t}
-                  className="flex items-center justify-between rounded-lg border border-dashed px-3 py-2 text-sm text-muted-foreground"
-                >
-                  <span>{t}</span>
-                  <Lock className="size-3.5" />
-                </div>
-              ))}
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-sm font-bold">👤 Tes Kepribadian Kerja</h3>
+              <Badge className="bg-success/15 text-success hover:bg-success/15">Tersedia</Badge>
             </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              50 pernyataan, 30 menit. Hasil berupa profil kecenderungan 10 aspek kerja (tanggung jawab, integritas,
+              kerja sama, dan lainnya) beserta tips pengembangan.
+            </p>
+            <Button asChild className="mt-3 w-full">
+              <Link to="/app/psikotes-kepribadian">Mulai Tes Kepribadian</Link>
+            </Button>
           </div>
         </aside>
       </div>
