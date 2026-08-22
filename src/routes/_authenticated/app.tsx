@@ -33,6 +33,8 @@ const NAV = [
   { to: "/app/templates", label: "Template CV", icon: LayoutTemplate },
   { to: "/app/ats", label: "ATS Checker", icon: ScanSearch },
   { to: "/app/screening", label: "CV Screening AI", icon: UserSearch },
+  { to: "/app/psikotes", label: "Latihan Psikotes", icon: Brain },
+  { to: "/app/psikotes-history", label: "Riwayat Latihan", icon: BarChart3 },
   { to: "/app/cv-history", label: "Riwayat CV", icon: History },
   { to: "/app/ats-history", label: "Riwayat ATS", icon: ClipboardList },
   { to: "/app/profile", label: "Profil", icon: User },
