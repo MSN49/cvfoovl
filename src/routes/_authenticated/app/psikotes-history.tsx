@@ -235,6 +235,8 @@ function HistoryPage() {
           )}
         </DialogContent>
       </Dialog>
+
+      <KepribadianHistory />
     </div>
   );
 }
