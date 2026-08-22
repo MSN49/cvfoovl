@@ -27,6 +27,7 @@ import { exportDocx, exportPdf } from "@/lib/export";
 import { improveWithAi, parseCvFromText, runAtsCheck } from "@/lib/ai.functions";
 import { CvPreview } from "@/components/cv-preview";
 import { CvUploader } from "@/components/cv-uploader";
+import { PhotoUpload } from "@/components/photo-upload";
 import { ScoreRing } from "@/components/score";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
