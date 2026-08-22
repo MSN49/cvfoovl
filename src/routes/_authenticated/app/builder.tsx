@@ -27,6 +27,7 @@ import { exportDocx, exportPdf } from "@/lib/export";
 import { improveWithAi, parseCvFromText, runAtsCheck } from "@/lib/ai.functions";
 import { CvPreview } from "@/components/cv-preview";
 import { CvUploader } from "@/components/cv-uploader";
+import { PhotoUpload } from "@/components/photo-upload";
 import { ScoreRing } from "@/components/score";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -40,6 +41,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 export const Route = createFileRoute("/_authenticated/app/builder")({
   validateSearch: (search: Record<string, unknown>) => ({
     id: typeof search['id'] === "string" ? search['id'] : undefined,
+    template:
+      typeof search['template'] === "string" && TEMPLATES.some((t) => t.id === search['template'])
+        ? (search['template'] as TemplateId)
+        : undefined,
   }),
   head: () => ({
     meta: [
@@ -53,11 +58,11 @@ export const Route = createFileRoute("/_authenticated/app/builder")({
 });
 
 function BuilderPage() {
-  const { id } = Route.useSearch();
+  const { id, template: templateParam } = Route.useSearch();
   const navigate = useNavigate();
   const [cvId, setCvId] = useState<string | undefined>(id);
   const [title, setTitle] = useState("CV Saya");
-  const [template, setTemplate] = useState<TemplateId>("modern");
+  const [template, setTemplate] = useState<TemplateId>(templateParam ?? "modern");
   const [cv, setCv] = useState<CvData>(emptyCv());
   const [loading, setLoading] = useState(Boolean(id));
   const [saving, setSaving] = useState(false);
@@ -113,7 +118,7 @@ function BuilderPage() {
           const { data, error } = await supabase.from("cvs").insert(payload).select("id").single();
           if (error) throw error;
           setCvId(data.id);
-          navigate({ to: "/app/builder", search: { id: data.id }, replace: true });
+          navigate({ to: "/app/builder", search: { id: data.id, template: undefined }, replace: true });
         }
         dirty.current = false;
         if (!silent) toast.success("CV tersimpan.");
@@ -273,34 +278,11 @@ function BuilderPage() {
                 <Field label="Website" value={cv.personal.website} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, website: v } }))} />
                 <Field label="Alamat" value={cv.personal.address} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, address: v } }))} />
                 <div className="sm:col-span-2">
-                  <Label className="mb-2 block">Foto (opsional, hindari untuk CV ATS)</Label>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="text-sm"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (!file) return;
-                      if (file.size > 2 * 1024 * 1024) {
-                        toast.error("Ukuran foto maksimal 2 MB.");
-                        return;
-                      }
-                      const reader = new FileReader();
-                      reader.onload = () =>
-                        update((d) => ({ ...d, personal: { ...d.personal, photo: String(reader.result) } }));
-                      reader.readAsDataURL(file);
-                    }}
+                  <Label className="mb-2 block">Foto profil (opsional, hindari untuk CV ATS murni)</Label>
+                  <PhotoUpload
+                    value={cv.personal.photo}
+                    onChange={(photo) => update((d) => ({ ...d, personal: { ...d.personal, photo } }))}
                   />
-                  {cv.personal.photo && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="mt-2"
-                      onClick={() => update((d) => ({ ...d, personal: { ...d.personal, photo: "" } }))}
-                    >
-                      Hapus foto
-                    </Button>
-                  )}
                 </div>
               </div>
             </TabsContent>
