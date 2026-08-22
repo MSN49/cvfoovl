@@ -501,8 +501,30 @@ function ResultView({
       {showReview ? (
         <div className="card-soft mt-4 p-4">
           <h2 className="mb-2 text-lg font-bold">Pembahasan</h2>
+          <div className="mb-3 flex flex-wrap gap-2">
+            {(
+              [
+                ["semua", `Semua (${review.length})`],
+                ["benar", `Jawaban Benar (${review.filter((r) => r.status === "benar").length})`],
+                ["salah", `Jawaban Salah (${review.filter((r) => r.status === "salah").length})`],
+                ["kosong", `Tidak Dijawab (${review.filter((r) => r.status === "kosong").length})`],
+              ] as const
+            ).map(([key, label]) => (
+              <Button
+                key={key}
+                size="sm"
+                variant={filter === key ? "default" : "outline"}
+                onClick={() => setFilter(key)}
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
           <Accordion type="multiple" className="w-full">
-            {review.map((q, i) => (
+            {review
+              .map((q, i) => ({ q, i }))
+              .filter(({ q }) => filter === "semua" || q.status === filter)
+              .map(({ q, i }) => (
               <AccordionItem key={q.id} value={String(q.id)}>
                 <AccordionTrigger className="text-left">
                   <span className="flex min-w-0 items-center gap-2">
@@ -512,6 +534,7 @@ function ResultView({
                     </span>
                   </span>
                 </AccordionTrigger>
+
                 <AccordionContent className="space-y-3 text-sm">
                   <p className="whitespace-pre-line font-medium">{q.question}</p>
                   <ul className="space-y-1">
