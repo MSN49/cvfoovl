@@ -175,11 +175,16 @@ function BuilderPage() {
   };
 
   const quickAts = async () => {
+    const text = cvToPlainText(cv);
+    if (text.trim().length < 30) {
+      toast.error("Isi CV masih terlalu singkat. Lengkapi data diri, ringkasan, atau pengalaman dulu.");
+      return;
+    }
     setAtsOpen(true);
     setAtsBusy(true);
     setAtsScore(null);
     try {
-      const res = await ats({ data: { text: cvToPlainText(cv), fileName: title, ...(cvId ? { cvId } : {}) } });
+      const res = await ats({ data: { text, fileName: title, ...(cvId ? { cvId } : {}) } });
       setAtsScore({ overall: res.overall, suggestions: res.suggestions.slice(0, 5) });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Gagal menganalisis CV.");
