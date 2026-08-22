@@ -72,6 +72,8 @@ function NumerikPage() {
   const [resultId, setResultId] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
   const [phase, setPhase] = useState<"loading" | "intro" | "test" | "result">("loading");
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
 
   const { data: session, isLoading } = useQuery({
     queryKey: ["psikotes-session"],
@@ -82,6 +84,7 @@ function NumerikPage() {
 
   useEffect(() => {
     if (isLoading || !session) return;
+    if (phaseRef.current !== "loading") return;
     if (session.active) {
       setAttempt(session.active as AttemptState);
       setPhase("test");
@@ -118,7 +121,7 @@ function NumerikPage() {
       setAttempt(null);
       setResultId(attemptId);
       setPhase("result");
-      queryClient.invalidateQueries({ queryKey: ["psikotes-session"] });
+      queryClient.setQueryData(["psikotes-session"], { active: null, expiredAttemptId: null });
       queryClient.invalidateQueries({ queryKey: ["psikotes-history"] });
       if (auto) toast.warning("Waktu habis. Tes diselesaikan otomatis.");
     },
