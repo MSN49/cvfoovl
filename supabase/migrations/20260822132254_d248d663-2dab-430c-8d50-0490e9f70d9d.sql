@@ -1,0 +1,1 @@
+DELETE FROM public.psikotes_attempts WHERE created_at > now() - interval '2 hours';
