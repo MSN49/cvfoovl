@@ -1,4 +1,5 @@
 import type { CvData, TemplateId } from "./cv-types";
+import { buildLornaHtml } from "./cv-template-lorna";
 
 const esc = (s: string) =>
   String(s ?? "")
