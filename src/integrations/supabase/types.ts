@@ -254,6 +254,66 @@ export type Database = {
         }
         Relationships: []
       }
+      psikotes_attempts: {
+        Row: {
+          answers: Json
+          category: string
+          correct_count: number | null
+          created_at: string
+          duration_seconds: number
+          expires_at: string
+          finished_at: string | null
+          id: string
+          score: number | null
+          started_at: string
+          status: string
+          test_name: string
+          time_used_seconds: number | null
+          total_questions: number
+          unanswered_count: number | null
+          user_id: string
+          wrong_count: number | null
+        }
+        Insert: {
+          answers?: Json
+          category?: string
+          correct_count?: number | null
+          created_at?: string
+          duration_seconds?: number
+          expires_at?: string
+          finished_at?: string | null
+          id?: string
+          score?: number | null
+          started_at?: string
+          status?: string
+          test_name?: string
+          time_used_seconds?: number | null
+          total_questions?: number
+          unanswered_count?: number | null
+          user_id: string
+          wrong_count?: number | null
+        }
+        Update: {
+          answers?: Json
+          category?: string
+          correct_count?: number | null
+          created_at?: string
+          duration_seconds?: number
+          expires_at?: string
+          finished_at?: string | null
+          id?: string
+          score?: number | null
+          started_at?: string
+          status?: string
+          test_name?: string
+          time_used_seconds?: number | null
+          total_questions?: number
+          unanswered_count?: number | null
+          user_id?: string
+          wrong_count?: number | null
+        }
+        Relationships: []
+      }
       screening_reports: {
         Row: {
           created_at: string
