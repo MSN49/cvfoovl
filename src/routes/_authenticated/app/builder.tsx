@@ -57,11 +57,11 @@ export const Route = createFileRoute("/_authenticated/app/builder")({
 });
 
 function BuilderPage() {
-  const { id } = Route.useSearch();
+  const { id, template: templateParam } = Route.useSearch();
   const navigate = useNavigate();
   const [cvId, setCvId] = useState<string | undefined>(id);
   const [title, setTitle] = useState("CV Saya");
-  const [template, setTemplate] = useState<TemplateId>("modern");
+  const [template, setTemplate] = useState<TemplateId>(templateParam ?? "modern");
   const [cv, setCv] = useState<CvData>(emptyCv());
   const [loading, setLoading] = useState(Boolean(id));
   const [saving, setSaving] = useState(false);
