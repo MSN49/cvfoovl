@@ -111,7 +111,7 @@ export async function startAttempt(db: DB, userId: string, category: string) {
   for (const row of (existing as Row[] | null) ?? []) await finalize(db, row);
 
   const startedAt = new Date();
-  const expiresAt = new Date(startedAt.getTime() + DURATION * 1000);
+  const expiresAt = new Date(startedAt.getTime() + bank.durationSeconds * 1000);
   const { data, error } = await db
     .from(TABLE)
     .insert({
