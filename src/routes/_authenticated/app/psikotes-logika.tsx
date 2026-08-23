@@ -8,7 +8,7 @@ export const Route = createFileRoute("/_authenticated/app/psikotes-logika")({
       {
         name: "description",
         content:
-          "Simulasi psikotes logika dan penalaran: 50 soal silogisme, analogi, urutan, dan analisis data dalam 50 menit dengan pembahasan lengkap.",
+          "Simulasi psikotes logika dan penalaran: 50 soal silogisme, analogi, urutan, dan analisis data dalam 30 menit dengan pembahasan lengkap.",
       },
       { property: "og:title", content: "Tes Logika dan Penalaran — FoovlCV AI" },
       {

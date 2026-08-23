@@ -16,13 +16,13 @@ export const BANKS: Record<PsikotesCategory, Bank> = {
   numerik: {
     category: "numerik",
     testName: "Tes Kemampuan Numerik",
-    durationSeconds: 3000,
+    durationSeconds: 1800,
     questions: NUMERIK_QUESTIONS,
   },
   logika: {
     category: "logika",
     testName: "Tes Logika dan Penalaran",
-    durationSeconds: 3000,
+    durationSeconds: 1800,
     questions: LOGIKA_QUESTIONS,
   },
   verbal: {

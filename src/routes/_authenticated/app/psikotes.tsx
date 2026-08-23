@@ -29,7 +29,7 @@ const VERBAL_INFO = [
 
 const INFO = [
   { icon: ListChecks, label: "Jumlah soal", value: "50 Soal" },
-  { icon: Clock, label: "Waktu pengerjaan", value: "50 Menit" },
+  { icon: Clock, label: "Waktu pengerjaan", value: "30 Menit" },
   { icon: Sparkles, label: "Tingkat kesulitan", value: "Mudah – Menengah" },
   { icon: BookOpen, label: "Pembahasan", value: "Tersedia setelah tes" },
 ];
@@ -130,7 +130,7 @@ function PsikotesPage() {
             <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
               <li>• Silogisme, analogi, urutan, dan analisis data</li>
               <li>• Sistem penilaian otomatis dan pembahasan lengkap</li>
-              <li>• Timer 50 menit yang tetap berjalan meski halaman direfresh</li>
+              <li>• Timer 30 menit yang tetap berjalan meski halaman direfresh</li>
             </ul>
 
             <div className="mt-6 flex flex-wrap gap-3">
