@@ -43,7 +43,10 @@ function PauliHistoryPage() {
     <div className="mx-auto max-w-5xl space-y-6 animate-rise">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold">Riwayat Latihan Pauli &amp; Kraepelin</h1>
+          <Link to="/app/psikotes" className="text-xs font-semibold text-muted-foreground hover:text-primary">
+            ← Kembali ke Latihan Psikotes
+          </Link>
+          <h1 className="mt-2 text-2xl font-extrabold">Riwayat Latihan Pauli &amp; Kraepelin</h1>
           <p className="mt-1 text-sm text-muted-foreground">Skor latihan, bukan hasil psikotes resmi.</p>
         </div>
         <Button asChild variant="outline">

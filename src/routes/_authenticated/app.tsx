@@ -16,8 +16,6 @@ import {
   Menu,
   Brain,
   BarChart3,
-  Calculator,
-  TrendingUp,
   Loader2,
 
 } from "lucide-react";
