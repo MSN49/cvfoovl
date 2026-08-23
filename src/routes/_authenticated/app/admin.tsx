@@ -191,6 +191,11 @@ function AdminPage() {
             rows={data.logs.map((c) => [c.owner, c.action, new Date(c.created_at).toLocaleString("id-ID")])}
           />
         </TabsContent>
+
+        <TabsContent value="pauli" className="mt-4">
+          <PauliAdminPanel />
+        </TabsContent>
+
       </Tabs>
     </div>
   );
