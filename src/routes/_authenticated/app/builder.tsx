@@ -24,9 +24,8 @@ import {
   type TemplateId,
 } from "@/lib/cv-types";
 import { exportDocx, exportPdf } from "@/lib/export";
-import { improveWithAi, parseCvFromText, runAtsCheck } from "@/lib/ai.functions";
+import { improveWithAi, runAtsCheck } from "@/lib/ai.functions";
 import { CvPreview } from "@/components/cv-preview";
-import { CvUploader } from "@/components/cv-uploader";
 import { PhotoUpload } from "@/components/photo-upload";
 import { ScoreRing } from "@/components/score";
 import { Button } from "@/components/ui/button";
@@ -66,14 +65,12 @@ function BuilderPage() {
   const [cv, setCv] = useState<CvData>(emptyCv());
   const [loading, setLoading] = useState(Boolean(id));
   const [saving, setSaving] = useState(false);
-  const [importing, setImporting] = useState(false);
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [atsOpen, setAtsOpen] = useState(false);
   const [atsBusy, setAtsBusy] = useState(false);
   const [atsScore, setAtsScore] = useState<{ overall: number; suggestions: string[] } | null>(null);
 
-  const parse = useServerFn(parseCvFromText);
   const improve = useServerFn(improveWithAi);
   const ats = useServerFn(runAtsCheck);
   const dirty = useRef(false);
@@ -144,18 +141,6 @@ function BuilderPage() {
     setCv((prev) => fn(structuredClone(prev)));
   };
 
-  const importCv = async (text: string) => {
-    setImporting(true);
-    try {
-      const res = await parse({ data: { text } });
-      update(() => normalizeCv(JSON.parse(res.json)));
-      toast.success("CV lama berhasil diimpor. Periksa dan sempurnakan datanya.");
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Gagal memproses CV.");
-    } finally {
-      setImporting(false);
-    }
-  };
 
   const rewrite = async (key: string, kind: string, content: string, ctx: string, apply: (text: string) => void) => {
     if (!content.trim()) {
@@ -269,18 +254,11 @@ function BuilderPage() {
             </div>
 
             <TabsContent value="personal" className="mt-4 space-y-6">
-              <div className="card-soft p-5">
-                <h2 className="mb-4 font-semibold">Impor dari CV lama</h2>
-                <CvUploader onText={(text) => void importCv(text)} busy={importing} />
-              </div>
               <div className="card-soft grid gap-4 p-5 sm:grid-cols-2">
                 <Field label="Nama lengkap" value={cv.personal.fullName} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, fullName: v } }))} />
-                <Field label="Headline / posisi" value={cv.personal.headline} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, headline: v } }))} />
                 <Field label="Email" value={cv.personal.email} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, email: v } }))} />
                 <Field label="Nomor HP" value={cv.personal.phone} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, phone: v } }))} />
                 <Field label="LinkedIn" value={cv.personal.linkedin} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, linkedin: v } }))} />
-                <Field label="Portofolio" value={cv.personal.portfolio} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, portfolio: v } }))} />
-                <Field label="Website" value={cv.personal.website} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, website: v } }))} />
                 <Field label="Alamat" value={cv.personal.address} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, address: v } }))} />
                 <div className="sm:col-span-2">
                   <Label className="mb-2 block">Foto profil (opsional, hindari untuk CV ATS murni)</Label>
@@ -417,7 +395,7 @@ function BuilderPage() {
                     </Button>
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <Field label="Institusi" value={ed.school} onChange={(v) => update((d) => ({ ...d, education: d.education.map((x) => (x.id === ed.id ? { ...x, school: v } : x)) }))} />
+                    
                     <Field label="Jenjang" placeholder="S1" value={ed.degree} onChange={(v) => update((d) => ({ ...d, education: d.education.map((x) => (x.id === ed.id ? { ...x, degree: v } : x)) }))} />
                     <Field label="Jurusan" value={ed.field} onChange={(v) => update((d) => ({ ...d, education: d.education.map((x) => (x.id === ed.id ? { ...x, field: v } : x)) }))} />
                     <Field label="Lokasi" value={ed.location} onChange={(v) => update((d) => ({ ...d, education: d.education.map((x) => (x.id === ed.id ? { ...x, location: v } : x)) }))} />
@@ -472,7 +450,22 @@ function BuilderPage() {
                 {cv.languages.map((l) => (
                   <div key={l.id} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
                     <Field label="Bahasa" value={l.name} onChange={(v) => update((d) => ({ ...d, languages: d.languages.map((x) => (x.id === l.id ? { ...x, name: v } : x)) }))} />
-                    <Field label="Level" placeholder="Fasih" value={l.level} onChange={(v) => update((d) => ({ ...d, languages: d.languages.map((x) => (x.id === l.id ? { ...x, level: v } : x)) }))} />
+                    <div className="space-y-2">
+                      <Label>Level</Label>
+                      <Select
+                        value={l.level}
+                        onValueChange={(v) => update((d) => ({ ...d, languages: d.languages.map((x) => (x.id === l.id ? { ...x, level: v } : x)) }))}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder="Pilih level" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Menengah">Menengah</SelectItem>
+                          <SelectItem value="Mahir">Mahir</SelectItem>
+                          <SelectItem value="Fasih">Fasih</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
                     <Button
                       variant="ghost"
                       size="icon"
@@ -574,25 +567,6 @@ function BuilderPage() {
                 </Button>
               </div>
 
-              <div className="card-soft space-y-4 p-5">
-                <h3 className="font-semibold">Referensi</h3>
-                {cv.references.map((r) => (
-                  <div key={r.id} className="grid gap-3 sm:grid-cols-[1fr_auto]">
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      <Field label="Nama" value={r.name} onChange={(v) => update((d) => ({ ...d, references: d.references.map((x) => (x.id === r.id ? { ...x, name: v } : x)) }))} />
-                      <Field label="Jabatan" value={r.position} onChange={(v) => update((d) => ({ ...d, references: d.references.map((x) => (x.id === r.id ? { ...x, position: v } : x)) }))} />
-                      <Field label="Perusahaan" value={r.company} onChange={(v) => update((d) => ({ ...d, references: d.references.map((x) => (x.id === r.id ? { ...x, company: v } : x)) }))} />
-                      <Field label="Kontak" value={r.contact} onChange={(v) => update((d) => ({ ...d, references: d.references.map((x) => (x.id === r.id ? { ...x, contact: v } : x)) }))} />
-                    </div>
-                    <Button variant="ghost" size="icon" className="self-end" aria-label="Hapus" onClick={() => update((d) => ({ ...d, references: d.references.filter((x) => x.id !== r.id) }))}>
-                      <Trash2 className="size-4" />
-                    </Button>
-                  </div>
-                ))}
-                <Button variant="outline" size="sm" onClick={() => update((d) => ({ ...d, references: [...d.references, { id: uid(), name: "", position: "", company: "", contact: "" }] }))}>
-                  <Plus className="mr-2 size-4" /> Tambah referensi
-                </Button>
-              </div>
             </TabsContent>
 
             <TabsContent value="design" className="mt-4">
