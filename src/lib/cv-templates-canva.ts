@@ -45,7 +45,6 @@ export function buildSageHtml(cv: CvData): string {
 
   const left = `
     <div class="lname">${esc(p.fullName || "Nama Lengkap")}</div>
-    ${p.headline ? `<div class="ltag">${esc(p.headline)}</div>` : ""}
     ${cv.summary ? `<div class="lsec"><h2>Tentang Saya</h2><p>${esc(cv.summary)}</p></div>` : ""}
     ${
       cv.experience.length
@@ -130,7 +129,7 @@ export function buildSageHtml(cv: CvData): string {
   const body = `<div class="sheet">
     <div class="top">${pill("phone", p.phone)}${pill("mail", p.email)}${pill("pin", p.address)}${pill(
       "globe",
-      p.website || p.portfolio || p.linkedin,
+      p.linkedin,
     )}</div>
     <div class="cols"><div class="left">${left}</div><div class="right">${right}</div></div>
   </div>`;
@@ -173,8 +172,7 @@ export function buildMonoHtml(cv: CvData): string {
     <div class="head">
       <div class="htext">
         <div class="name">${esc(p.fullName || "Nama Lengkap")}</div>
-        ${p.headline ? `<div class="role">${esc(p.headline)}</div>` : ""}
-        ${row("phone", p.phone)}${row("mail", p.email)}${row("pin", p.address)}${row("globe", p.website || p.portfolio || p.linkedin)}
+        ${row("phone", p.phone)}${row("mail", p.email)}${row("pin", p.address)}${row("globe", p.linkedin)}
       </div>
       ${p.photo ? `<img class="photo" src="${esc(p.photo)}" alt="${esc(p.fullName)}" />` : ""}
     </div>
@@ -274,9 +272,9 @@ export function buildBennettHtml(cv: CvData): string {
   const side = `<aside class="side">
     ${p.photo ? `<img class="photo" src="${esc(p.photo)}" alt="${esc(p.fullName)}" />` : ""}
     ${
-      p.address || p.headline
+      p.address
         ? `<div class="ph">Data Diri</div>
-      ${p.headline ? `<div class="fld"><b>Posisi</b><span>${esc(p.headline)}</span></div>` : ""}
+
       ${p.address ? `<div class="fld"><b>Domisili</b><span>${esc(p.address)}</span></div>` : ""}`
         : ""
     }
@@ -286,8 +284,8 @@ export function buildBennettHtml(cv: CvData): string {
         : ""
     }
     ${
-      p.linkedin || p.portfolio || p.website
-        ? `<div class="ph">Sosial Media</div>${row("globe", p.linkedin)}${row("globe", p.portfolio)}${row("globe", p.website)}`
+      p.linkedin
+        ? `<div class="ph">Sosial Media</div>${row("globe", p.linkedin)}`
         : ""
     }
     ${
@@ -301,7 +299,6 @@ export function buildBennettHtml(cv: CvData): string {
 
   const main = `<main class="main">
     <div class="name">${esc(p.fullName || "Nama Lengkap")}</div>
-    ${p.headline ? `<div class="role">${esc(p.headline)}</div>` : ""}
     ${bar("Tentang Saya", cv.summary ? `<p>${esc(cv.summary)}</p>` : "")}
     ${bar(
       "Pendidikan",
@@ -384,7 +381,6 @@ export function buildSamiraHtml(cv: CvData): string {
     <div class="head">
       <div class="htext">
         <div class="name">${esc(p.fullName || "Nama Lengkap")}</div>
-        ${p.headline ? `<div class="role">${esc(p.headline)}</div>` : ""}
       </div>
       ${p.photo ? `<img class="photo" src="${esc(p.photo)}" alt="${esc(p.fullName)}" />` : ""}
     </div>
@@ -392,7 +388,7 @@ export function buildSamiraHtml(cv: CvData): string {
     ${cv.summary ? `<div class="profil"><h2>Profil</h2><p>${esc(cv.summary)}</p></div>` : ""}
     <div class="cols">
       <div class="lcol">
-        ${blk("Kontak", `${row("phone", p.phone)}${row("globe", p.website || p.portfolio || p.linkedin)}${row("mail", p.email)}${row("pin", p.address)}`)}
+        ${blk("Kontak", `${row("phone", p.phone)}${row("globe", p.linkedin)}${row("mail", p.email)}${row("pin", p.address)}`)}
         ${blk(
           "Pendidikan",
           cv.education
@@ -446,15 +442,6 @@ export function buildSamiraHtml(cv: CvData): string {
               (o) => `<div class="job"><div class="jt">${esc(o.role)} – ${esc(o.name)} (${esc(period(o.startDate, o.endDate))})</div>${
                 o.description ? `<ul>${bullets(o.description)}</ul>` : ""
               }</div>`,
-            )
-            .join(""),
-        )}
-        ${blk(
-          "Referensi",
-          cv.references
-            .map(
-              (r) =>
-                `<div class="job"><div class="jt">${esc(r.name)}</div><div>${[r.position, r.company].filter(Boolean).map(esc).join(", ")}</div><div>${esc(r.contact)}</div></div>`,
             )
             .join(""),
         )}
