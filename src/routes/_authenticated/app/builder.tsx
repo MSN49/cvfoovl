@@ -574,25 +574,6 @@ function BuilderPage() {
                 </Button>
               </div>
 
-              <div className="card-soft space-y-4 p-5">
-                <h3 className="font-semibold">Referensi</h3>
-                {cv.references.map((r) => (
-                  <div key={r.id} className="grid gap-3 sm:grid-cols-[1fr_auto]">
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      <Field label="Nama" value={r.name} onChange={(v) => update((d) => ({ ...d, references: d.references.map((x) => (x.id === r.id ? { ...x, name: v } : x)) }))} />
-                      <Field label="Jabatan" value={r.position} onChange={(v) => update((d) => ({ ...d, references: d.references.map((x) => (x.id === r.id ? { ...x, position: v } : x)) }))} />
-                      <Field label="Perusahaan" value={r.company} onChange={(v) => update((d) => ({ ...d, references: d.references.map((x) => (x.id === r.id ? { ...x, company: v } : x)) }))} />
-                      <Field label="Kontak" value={r.contact} onChange={(v) => update((d) => ({ ...d, references: d.references.map((x) => (x.id === r.id ? { ...x, contact: v } : x)) }))} />
-                    </div>
-                    <Button variant="ghost" size="icon" className="self-end" aria-label="Hapus" onClick={() => update((d) => ({ ...d, references: d.references.filter((x) => x.id !== r.id) }))}>
-                      <Trash2 className="size-4" />
-                    </Button>
-                  </div>
-                ))}
-                <Button variant="outline" size="sm" onClick={() => update((d) => ({ ...d, references: [...d.references, { id: uid(), name: "", position: "", company: "", contact: "" }] }))}>
-                  <Plus className="mr-2 size-4" /> Tambah referensi
-                </Button>
-              </div>
             </TabsContent>
 
             <TabsContent value="design" className="mt-4">
