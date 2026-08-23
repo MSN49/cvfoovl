@@ -12,6 +12,7 @@ import {
   FileType2,
   Eye,
   ScanSearch,
+  Star,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -20,9 +21,12 @@ import {
   uid,
   TEMPLATES,
   cvToPlainText,
+  parseSkill,
+  formatSkill,
   type CvData,
   type TemplateId,
 } from "@/lib/cv-types";
+import { SKILL_LIBRARY } from "@/lib/skill-library";
 import { exportDocx, exportPdf } from "@/lib/export";
 import { improveWithAi, runAtsCheck } from "@/lib/ai.functions";
 import { CvPreview } from "@/components/cv-preview";
@@ -194,7 +198,6 @@ function BuilderPage() {
     }
   };
 
-  const skillsText = useMemo(() => cv.skills.join(", "), [cv.skills]);
 
   if (loading) {
     return (
@@ -662,5 +665,148 @@ function AiButton({ busy, onClick }: { busy: boolean; onClick: () => void }) {
       {busy ? <Loader2 className="mr-2 size-4 animate-spin" /> : <Sparkles className="mr-2 size-4" />}
       Perbaiki dengan AI
     </Button>
+  );
+}
+
+function StarRating({ value, onChange }: { value: number; onChange: (v: number) => void }) {
+  return (
+    <div className="flex items-center gap-0.5">
+      {[1, 2, 3, 4, 5].map((n) => (
+        <button
+          key={n}
+          type="button"
+          aria-label={`Level ${n} dari 5`}
+          onClick={() => onChange(value === n ? 0 : n)}
+          className="rounded p-0.5 transition-transform hover:scale-110"
+        >
+          <Star
+            className={
+              n <= value ? "size-5 fill-warning text-warning" : "size-5 text-muted-foreground/40"
+            }
+          />
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function SkillsEditor({
+  skills,
+  onChange,
+}: {
+  skills: string[];
+  onChange: (skills: string[]) => void;
+}) {
+  const [draft, setDraft] = useState("");
+  const items = useMemo(() => skills.map(parseSkill), [skills]);
+  const has = (name: string) =>
+    items.some((s) => s.name.toLowerCase() === name.trim().toLowerCase());
+
+  const addSkill = (name: string, level = 3) => {
+    const n = name.trim();
+    if (!n || has(n)) return;
+    onChange([...skills, formatSkill(n, level)]);
+    setDraft("");
+  };
+  const setAt = (idx: number, name: string, level: number) =>
+    onChange(skills.map((s, i) => (i === idx ? formatSkill(name, level) : s)));
+  const removeAt = (idx: number) => onChange(skills.filter((_, i) => i !== idx));
+
+  return (
+    <>
+      <div className="card-soft space-y-4 p-5">
+        <div>
+          <h3 className="font-semibold">Keahlian & Skill Level</h3>
+          <p className="text-sm text-muted-foreground">
+            Beri rating bintang 1–5 untuk tiap keahlian. Kosongkan bintang bila tidak ingin
+            menampilkan level.
+          </p>
+        </div>
+
+        <div className="flex gap-2">
+          <Input
+            value={draft}
+            placeholder="Tulis keahlian, mis. Microsoft Excel"
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                addSkill(draft);
+              }
+            }}
+          />
+          <Button variant="outline" onClick={() => addSkill(draft)} disabled={!draft.trim()}>
+            <Plus className="mr-2 size-4" /> Tambah
+          </Button>
+        </div>
+
+        {items.length === 0 ? (
+          <p className="rounded-lg border border-dashed p-4 text-center text-sm text-muted-foreground">
+            Belum ada keahlian. Tambahkan manual atau pilih dari referensi di bawah.
+          </p>
+        ) : (
+          <div className="space-y-2">
+            {items.map((s, i) => (
+              <div
+                key={`${s.name}-${i}`}
+                className="flex flex-wrap items-center gap-3 rounded-lg border p-3"
+              >
+                <Input
+                  className="h-9 min-w-40 flex-1"
+                  value={s.name}
+                  onChange={(e) => setAt(i, e.target.value, s.level)}
+                />
+                <StarRating value={s.level} onChange={(v) => setAt(i, s.name, v)} />
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Hapus keahlian"
+                  onClick={() => removeAt(i)}
+                >
+                  <Trash2 className="size-4" />
+                </Button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="card-soft space-y-4 p-5">
+        <div>
+          <h3 className="font-semibold">Referensi keahlian</h3>
+          <p className="text-sm text-muted-foreground">
+            Klik untuk langsung menambahkan ke daftar keahlian Anda.
+          </p>
+        </div>
+        {SKILL_LIBRARY.map((group) => (
+          <div key={group.category} className="space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              {group.category}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {group.skills.map((name) => {
+                const added = has(name);
+                return (
+                  <button
+                    key={name}
+                    type="button"
+                    disabled={added}
+                    onClick={() => addSkill(name)}
+                    className={
+                      added
+                        ? "rounded-full border border-primary/30 bg-primary-soft px-3 py-1 text-xs font-medium text-primary"
+                        : "rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-primary hover:bg-primary-soft hover:text-primary"
+                    }
+                  >
+                    {added ? "✓ " : "+ "}
+                    {name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
