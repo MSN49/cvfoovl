@@ -130,7 +130,7 @@ function PsikotesPage() {
             <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
               <li>• Silogisme, analogi, urutan, dan analisis data</li>
               <li>• Sistem penilaian otomatis dan pembahasan lengkap</li>
-              <li>• Timer 50 menit yang tetap berjalan meski halaman direfresh</li>
+              <li>• Timer 30 menit yang tetap berjalan meski halaman direfresh</li>
             </ul>
 
             <div className="mt-6 flex flex-wrap gap-3">

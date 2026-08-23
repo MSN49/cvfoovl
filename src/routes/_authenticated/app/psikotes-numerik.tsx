@@ -8,7 +8,7 @@ export const Route = createFileRoute("/_authenticated/app/psikotes-numerik")({
       {
         name: "description",
         content:
-          "Simulasi tes kemampuan numerik 50 soal dalam 50 menit, lengkap dengan penilaian otomatis dan pembahasan.",
+          "Simulasi tes kemampuan numerik 50 soal dalam 30 menit, lengkap dengan penilaian otomatis dan pembahasan.",
       },
       { property: "og:title", content: "Tes Kemampuan Numerik — FoovlCV AI" },
       { property: "og:description", content: "Kerjakan 50 soal numerik dengan timer seperti psikotes kerja sungguhan." },
