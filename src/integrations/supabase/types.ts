@@ -221,6 +221,72 @@ export type Database = {
           },
         ]
       }
+      pauli_sessions: {
+        Row: {
+          accuracy: number | null
+          answered_count: number | null
+          answers: Json
+          correct_count: number | null
+          created_at: string
+          difficulty: string
+          duration_seconds: number
+          expires_at: string
+          finished_at: string | null
+          id: string
+          numbers: Json
+          speed: number | null
+          started_at: string
+          status: string
+          test_type: string
+          total_questions: number
+          unanswered_count: number | null
+          user_id: string
+          wrong_count: number | null
+        }
+        Insert: {
+          accuracy?: number | null
+          answered_count?: number | null
+          answers?: Json
+          correct_count?: number | null
+          created_at?: string
+          difficulty?: string
+          duration_seconds?: number
+          expires_at?: string
+          finished_at?: string | null
+          id?: string
+          numbers?: Json
+          speed?: number | null
+          started_at?: string
+          status?: string
+          test_type?: string
+          total_questions?: number
+          unanswered_count?: number | null
+          user_id: string
+          wrong_count?: number | null
+        }
+        Update: {
+          accuracy?: number | null
+          answered_count?: number | null
+          answers?: Json
+          correct_count?: number | null
+          created_at?: string
+          difficulty?: string
+          duration_seconds?: number
+          expires_at?: string
+          finished_at?: string | null
+          id?: string
+          numbers?: Json
+          speed?: number | null
+          started_at?: string
+          status?: string
+          test_type?: string
+          total_questions?: number
+          unanswered_count?: number | null
+          user_id?: string
+          wrong_count?: number | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
