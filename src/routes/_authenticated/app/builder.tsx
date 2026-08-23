@@ -144,18 +144,6 @@ function BuilderPage() {
     setCv((prev) => fn(structuredClone(prev)));
   };
 
-  const importCv = async (text: string) => {
-    setImporting(true);
-    try {
-      const res = await parse({ data: { text } });
-      update(() => normalizeCv(JSON.parse(res.json)));
-      toast.success("CV lama berhasil diimpor. Periksa dan sempurnakan datanya.");
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Gagal memproses CV.");
-    } finally {
-      setImporting(false);
-    }
-  };
 
   const rewrite = async (key: string, kind: string, content: string, ctx: string, apply: (text: string) => void) => {
     if (!content.trim()) {
