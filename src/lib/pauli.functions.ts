@@ -56,3 +56,10 @@ export const pauliHistory = createServerFn({ method: "POST" })
     const { listPauliHistory } = await import("./pauli.server");
     return listPauliHistory(context.supabase as never);
   });
+
+export const pauliAdminOverview = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { adminPauliOverview } = await import("./pauli.server");
+    return adminPauliOverview(context.supabase as never);
+  });

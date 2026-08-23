@@ -237,3 +237,28 @@ export async function listPauliHistory(db: DB) {
     : null;
   return { history: rows, stats };
 }
+
+export async function adminPauliOverview(db: DB) {
+  const { data, error } = await db
+    .from(TABLE)
+    .select("*")
+    .eq("status", "finished")
+    .order("finished_at", { ascending: false })
+    .limit(200);
+  if (error) throw new Error(error.message);
+  const rows = ((data as Row[] | null) ?? []).map((r) => ({ ...resultOf(r), userId: r.user_id }));
+  const users = new Set(rows.map((r) => r.userId));
+  return {
+    sessions: rows.slice(0, 50),
+    stats: {
+      totalSessions: rows.length,
+      totalUsers: users.size,
+      pauli: rows.filter((r) => r.testType === "pauli").length,
+      kraepelin: rows.filter((r) => r.testType === "kraepelin").length,
+      avgAccuracy: rows.length
+        ? Math.round((rows.reduce((s, r) => s + r.accuracy, 0) / rows.length) * 10) / 10
+        : 0,
+      avgSpeed: rows.length ? Math.round((rows.reduce((s, r) => s + r.speed, 0) / rows.length) * 10) / 10 : 0,
+    },
+  };
+}
