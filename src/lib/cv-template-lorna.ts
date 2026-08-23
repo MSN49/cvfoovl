@@ -87,12 +87,11 @@ export function buildLornaHtml(cv: CvData): string {
     <main class="main">
       <div class="hero">
         <div class="name">${esc(p.fullName || "Nama Lengkap")}</div>
-        ${p.headline ? `<div class="role">${esc(p.headline)}</div>` : ""}
       </div>
 
       <div class="contacts">
         ${contact("phone", p.phone)}
-        ${contact("globe", p.website || p.portfolio)}
+        ${contact("globe", p.linkedin)}
         ${contact("mail", p.email)}
         ${contact("pin", p.address)}
       </div>
@@ -116,20 +115,6 @@ export function buildLornaHtml(cv: CvData): string {
           : ""
       }
 
-      ${
-        cv.references.length
-          ? `<div class="mblock"><h2>References</h2>
-        <div class="refs">${cv.references
-          .map(
-            (r) => `<div class="ref">
-              <div class="rname">${esc(r.name)}</div>
-              <div class="rrole">${[r.company, r.position].filter(Boolean).map(esc).join(" / ")}</div>
-              ${r.contact ? `<div class="rc"><b>Kontak:</b> ${esc(r.contact)}</div>` : ""}
-            </div>`,
-          )
-          .join("")}</div></div>`
-          : ""
-      }
 
       ${
         cv.certificates.length || cv.projects.length || cv.achievements.length || cv.organizations.length
