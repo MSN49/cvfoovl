@@ -16,8 +16,6 @@ import {
   Menu,
   Brain,
   BarChart3,
-  Calculator,
-  TrendingUp,
   Loader2,
 
 } from "lucide-react";
@@ -39,8 +37,6 @@ const NAV = [
   { to: "/app/ats", label: "ATS Checker", icon: ScanSearch },
   { to: "/app/screening", label: "CV Screening AI", icon: UserSearch },
   { to: "/app/psikotes", label: "Latihan Psikotes", icon: Brain, exact: true },
-  { to: "/app/pauli", label: "Latihan Pauli & Kraepelin", icon: Calculator, exact: true },
-  { to: "/app/pauli-history", label: "Riwayat Pauli", icon: TrendingUp },
   { to: "/app/psikotes-history", label: "Riwayat Latihan", icon: BarChart3 },
 
   { to: "/app/cv-history", label: "Riwayat CV", icon: History },

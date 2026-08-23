@@ -190,21 +190,42 @@ function PsikotesPage() {
               </Button>
             </div>
           </section>
+          <section className="card-soft p-6">
+            <div className="flex items-start gap-4">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-success-soft text-success">
+                <Brain className="size-6" />
+              </span>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-lg font-bold">🔢 Tes Pauli &amp; Kraepelin</h2>
+                  <Badge className="bg-success/15 text-success hover:bg-success/15">Tersedia</Badge>
+                </div>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Latihan hitung cepat ala tes koran: penjumlahan angka berurutan dengan timer, penilaian otomatis
+                  (akurasi &amp; kecepatan), statistik perkembangan, dan lembar soal PDF.
+                </p>
+              </div>
+            </div>
+
+            <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
+              <li>• Pilih durasi 1/3/5/10 menit atau custom, dan tingkat kesulitan</li>
+              <li>• Timer berbasis server dengan peringatan 60/30/10 detik</li>
+              <li>• Riwayat lengkap beserta grafik akurasi dan kecepatan</li>
+            </ul>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <Link to="/app/pauli">Mulai Latihan</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link to="/app/pauli-history">Riwayat Pauli Saya</Link>
+              </Button>
+            </div>
+          </section>
         </div>
 
         <aside className="space-y-4">
-          <div className="card-soft p-5">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-sm font-bold">🔢 Latihan Pauli &amp; Kraepelin</h3>
-              <Badge className="bg-success/15 text-success hover:bg-success/15">Baru</Badge>
-            </div>
-            <p className="mt-2 text-xs text-muted-foreground">
-              Latihan hitung cepat ala tes koran dengan timer, akurasi, kecepatan, statistik, dan soal PDF.
-            </p>
-            <Button asChild className="mt-3 w-full">
-              <Link to="/app/pauli">Mulai Latihan</Link>
-            </Button>
-          </div>
+
 
           <div className="card-soft p-5">
 
