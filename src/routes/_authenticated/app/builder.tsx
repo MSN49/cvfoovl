@@ -432,19 +432,10 @@ function BuilderPage() {
             </TabsContent>
 
             <TabsContent value="skills" className="mt-4 space-y-6">
-              <div className="card-soft p-5">
-                <Label htmlFor="skills">Keahlian (pisahkan dengan koma)</Label>
-                <Textarea
-                  id="skills"
-                  className="mt-2"
-                  rows={4}
-                  value={skillsText}
-                  placeholder="Project Management, SQL, Google Analytics"
-                  onChange={(e) =>
-                    update((d) => ({ ...d, skills: e.target.value.split(",").map((s) => s.trim()).filter(Boolean) }))
-                  }
-                />
-              </div>
+              <SkillsEditor
+                skills={cv.skills}
+                onChange={(skills) => update((d) => ({ ...d, skills }))}
+              />
               <div className="card-soft space-y-4 p-5">
                 <h3 className="font-semibold">Bahasa</h3>
                 {cv.languages.map((l) => (
