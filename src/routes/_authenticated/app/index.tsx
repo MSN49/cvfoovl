@@ -1,6 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { FilePlus2, ScanSearch, UserSearch, LayoutTemplate, FileText, Gauge, Sparkles } from "lucide-react";
+import {
+  FilePlus2,
+  ScanSearch,
+  UserSearch,
+  LayoutTemplate,
+  FileText,
+  Gauge,
+  Sparkles,
+  Calculator,
+  Brain,
+  Languages,
+  Shapes,
+  UserCheck,
+  Grid2x2,
+} from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/hooks/use-me";
 import { Button } from "@/components/ui/button";
@@ -40,6 +54,15 @@ const ACTIONS = [
   { to: "/app/ats", label: "Cek Skor ATS", desc: "Analisis keterbacaan CV Anda", icon: ScanSearch },
   { to: "/app/screening", label: "Screening AI", desc: "Simulasi penilaian HRD", icon: UserSearch },
   { to: "/app/templates", label: "Template CV", desc: "10 desain ATS friendly", icon: LayoutTemplate },
+] as const;
+
+const PSIKOTES = [
+  { to: "/app/psikotes-numerik", label: "Tes Numerik", desc: "50 soal · 30 menit", icon: Calculator },
+  { to: "/app/psikotes-logika", label: "Logika & Penalaran", desc: "50 soal · 30 menit", icon: Brain },
+  { to: "/app/psikotes-verbal", label: "Kemampuan Verbal", desc: "50 soal · 30 menit", icon: Languages },
+  { to: "/app/pauli", label: "Pauli & Kraepelin", desc: "Hitung cepat ala tes koran", icon: Grid2x2 },
+  { to: "/app/psikotes-kepribadian", label: "Tes Kepribadian", desc: "50 pernyataan · 10 aspek", icon: UserCheck },
+  { to: "/app/psikotes-gambar", label: "Gambar & Spasial", desc: "Soal Wartegg + PDF", icon: Shapes },
 ] as const;
 
 function DashboardPage() {
@@ -82,6 +105,41 @@ function DashboardPage() {
           </Link>
         ))}
       </section>
+
+      <section className="card-soft p-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-semibold">Latihan Psikotes Kerja</h2>
+            <p className="text-xs text-muted-foreground">Langsung pilih dan kerjakan soal psikotes.</p>
+          </div>
+          <div className="flex gap-2">
+            <Button asChild variant="outline" size="sm">
+              <Link to="/app/psikotes-history">Riwayat</Link>
+            </Button>
+            <Button asChild size="sm">
+              <Link to="/app/psikotes">Semua tes</Link>
+            </Button>
+          </div>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {PSIKOTES.map((p) => (
+            <Link
+              key={p.to}
+              to={p.to}
+              className="flex items-start gap-3 rounded-xl border border-border p-4 transition-shadow hover:shadow-lift"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                <p.icon className="size-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold">{p.label}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{p.desc}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
 
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="card-soft p-5">
