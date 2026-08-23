@@ -475,7 +475,7 @@ function BuilderPage() {
                     <div className="space-y-2">
                       <Label>Level</Label>
                       <Select
-                        value={l.level || undefined}
+                        value={l.level}
                         onValueChange={(v) => update((d) => ({ ...d, languages: d.languages.map((x) => (x.id === l.id ? { ...x, level: v } : x)) }))}
                       >
                         <SelectTrigger>
