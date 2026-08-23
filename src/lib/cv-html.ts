@@ -163,14 +163,13 @@ export function buildCvHtml(cv: CvData, template: TemplateId | string): string {
   if (template === "samira") return buildSamiraHtml(cv);
   const t = THEMES[template] ?? THEMES['modern']!;
   const p = cv.personal;
-  const contacts = [p.email, p.phone, p.address, p.linkedin, p.portfolio, p.website].filter(Boolean);
+  const contacts = [p.email, p.phone, p.address, p.linkedin].filter(Boolean);
 
   const header = `
     <div class="header">
       ${p.photo ? `<img class="photo" src="${esc(p.photo)}" alt="${esc(p.fullName)}" />` : ""}
       <div class="headtext">
         <div class="name">${esc(p.fullName || "Nama Lengkap")}</div>
-        ${p.headline ? `<div class="headline">${esc(p.headline)}</div>` : ""}
         <div class="contacts">${contacts.map(esc).join(" &nbsp;•&nbsp; ")}</div>
       </div>
     </div>`;
@@ -244,15 +243,6 @@ export function buildCvHtml(cv: CvData, template: TemplateId | string): string {
         .map(
           (c) =>
             `<div class="item"><div class="row"><span class="strong">${esc(c.role)}</span><span class="date">${esc(period(c.startDate, c.endDate))}</span></div><div class="sub">${esc(c.name)}</div>${c.description ? `<div class="desc">${nl(c.description)}</div>` : ""}</div>`,
-        )
-        .join(""),
-    ),
-    section(
-      "Referensi",
-      cv.references
-        .map(
-          (c) =>
-            `<div class="item"><div class="row"><span class="strong">${esc(c.name)}</span><span class="date">${esc(c.contact)}</span></div><div class="sub">${[c.position, c.company].filter(Boolean).map(esc).join(", ")}</div></div>`,
         )
         .join(""),
     ),
