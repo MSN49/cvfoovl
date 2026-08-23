@@ -112,6 +112,18 @@ export type TemplateId = (typeof TEMPLATES)[number]["id"];
 
 export const uid = () => Math.random().toString(36).slice(2, 10);
 
+/** Skill disimpan sebagai teks "Nama (4/5)"; level 0 berarti tanpa rating. */
+export function parseSkill(raw: string): { name: string; level: number } {
+  const m = /^(.*?)\s*\((\d)\s*\/\s*5\)\s*$/.exec(raw.trim());
+  if (m) return { name: (m[1] ?? "").trim(), level: Math.min(5, Math.max(0, Number(m[2]))) };
+  return { name: raw.trim(), level: 0 };
+}
+
+export function formatSkill(name: string, level: number): string {
+  const n = name.trim();
+  return level > 0 ? `${n} (${level}/5)` : n;
+}
+
 export function emptyCv(): CvData {
   return {
     personal: {
