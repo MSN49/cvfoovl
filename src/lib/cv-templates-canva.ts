@@ -272,7 +272,9 @@ export function buildBennettHtml(cv: CvData): string {
   const side = `<aside class="side">
     ${p.photo ? `<img class="photo" src="${esc(p.photo)}" alt="${esc(p.fullName)}" />` : ""}
     ${
+      p.address
         ? `<div class="ph">Data Diri</div>
+
       ${p.address ? `<div class="fld"><b>Domisili</b><span>${esc(p.address)}</span></div>` : ""}`
         : ""
     }
