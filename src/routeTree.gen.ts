@@ -22,6 +22,7 @@ import { Route as AuthenticatedAppBuilderRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAppCvHistoryRouteImport } from './routes/_authenticated/app/cv-history'
 import { Route as AuthenticatedAppHelpRouteImport } from './routes/_authenticated/app/help'
 import { Route as AuthenticatedAppPauliRouteImport } from './routes/_authenticated/app/pauli'
+import { Route as AuthenticatedAppPauliHistoryRouteImport } from './routes/_authenticated/app/pauli-history'
 import { Route as AuthenticatedAppProfileRouteImport } from './routes/_authenticated/app/profile'
 import { Route as AuthenticatedAppPsikotesRouteImport } from './routes/_authenticated/app/psikotes'
 import { Route as AuthenticatedAppPsikotesGambarRouteImport } from './routes/_authenticated/app/psikotes-gambar'
@@ -99,6 +100,12 @@ const AuthenticatedAppPauliRoute = AuthenticatedAppPauliRouteImport.update({
   path: '/pauli',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const AuthenticatedAppPauliHistoryRoute =
+  AuthenticatedAppPauliHistoryRouteImport.update({
+    id: '/pauli-history',
+    path: '/pauli-history',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 const AuthenticatedAppProfileRoute = AuthenticatedAppProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -171,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/app/cv-history': typeof AuthenticatedAppCvHistoryRoute
   '/app/help': typeof AuthenticatedAppHelpRoute
   '/app/pauli': typeof AuthenticatedAppPauliRoute
+  '/app/pauli-history': typeof AuthenticatedAppPauliHistoryRoute
   '/app/profile': typeof AuthenticatedAppProfileRoute
   '/app/psikotes': typeof AuthenticatedAppPsikotesRoute
   '/app/psikotes-gambar': typeof AuthenticatedAppPsikotesGambarRoute
@@ -194,6 +202,7 @@ export interface FileRoutesByTo {
   '/app/cv-history': typeof AuthenticatedAppCvHistoryRoute
   '/app/help': typeof AuthenticatedAppHelpRoute
   '/app/pauli': typeof AuthenticatedAppPauliRoute
+  '/app/pauli-history': typeof AuthenticatedAppPauliHistoryRoute
   '/app/profile': typeof AuthenticatedAppProfileRoute
   '/app/psikotes': typeof AuthenticatedAppPsikotesRoute
   '/app/psikotes-gambar': typeof AuthenticatedAppPsikotesGambarRoute
@@ -220,6 +229,7 @@ export interface FileRoutesById {
   '/_authenticated/app/cv-history': typeof AuthenticatedAppCvHistoryRoute
   '/_authenticated/app/help': typeof AuthenticatedAppHelpRoute
   '/_authenticated/app/pauli': typeof AuthenticatedAppPauliRoute
+  '/_authenticated/app/pauli-history': typeof AuthenticatedAppPauliHistoryRoute
   '/_authenticated/app/profile': typeof AuthenticatedAppProfileRoute
   '/_authenticated/app/psikotes': typeof AuthenticatedAppPsikotesRoute
   '/_authenticated/app/psikotes-gambar': typeof AuthenticatedAppPsikotesGambarRoute
@@ -246,6 +256,7 @@ export interface FileRouteTypes {
     | '/app/cv-history'
     | '/app/help'
     | '/app/pauli'
+    | '/app/pauli-history'
     | '/app/profile'
     | '/app/psikotes'
     | '/app/psikotes-gambar'
@@ -269,6 +280,7 @@ export interface FileRouteTypes {
     | '/app/cv-history'
     | '/app/help'
     | '/app/pauli'
+    | '/app/pauli-history'
     | '/app/profile'
     | '/app/psikotes'
     | '/app/psikotes-gambar'
@@ -294,6 +306,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/cv-history'
     | '/_authenticated/app/help'
     | '/_authenticated/app/pauli'
+    | '/_authenticated/app/pauli-history'
     | '/_authenticated/app/profile'
     | '/_authenticated/app/psikotes'
     | '/_authenticated/app/psikotes-gambar'
@@ -406,6 +419,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppPauliRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/pauli-history': {
+      id: '/_authenticated/app/pauli-history'
+      path: '/pauli-history'
+      fullPath: '/app/pauli-history'
+      preLoaderRoute: typeof AuthenticatedAppPauliHistoryRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/app/profile': {
       id: '/_authenticated/app/profile'
       path: '/profile'
@@ -487,6 +507,7 @@ interface AuthenticatedAppRouteChildren {
   AuthenticatedAppCvHistoryRoute: typeof AuthenticatedAppCvHistoryRoute
   AuthenticatedAppHelpRoute: typeof AuthenticatedAppHelpRoute
   AuthenticatedAppPauliRoute: typeof AuthenticatedAppPauliRoute
+  AuthenticatedAppPauliHistoryRoute: typeof AuthenticatedAppPauliHistoryRoute
   AuthenticatedAppProfileRoute: typeof AuthenticatedAppProfileRoute
   AuthenticatedAppPsikotesRoute: typeof AuthenticatedAppPsikotesRoute
   AuthenticatedAppPsikotesGambarRoute: typeof AuthenticatedAppPsikotesGambarRoute
@@ -508,6 +529,7 @@ const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppCvHistoryRoute: AuthenticatedAppCvHistoryRoute,
   AuthenticatedAppHelpRoute: AuthenticatedAppHelpRoute,
   AuthenticatedAppPauliRoute: AuthenticatedAppPauliRoute,
+  AuthenticatedAppPauliHistoryRoute: AuthenticatedAppPauliHistoryRoute,
   AuthenticatedAppProfileRoute: AuthenticatedAppProfileRoute,
   AuthenticatedAppPsikotesRoute: AuthenticatedAppPsikotesRoute,
   AuthenticatedAppPsikotesGambarRoute: AuthenticatedAppPsikotesGambarRoute,
