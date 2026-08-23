@@ -56,6 +56,15 @@ const ACTIONS = [
   { to: "/app/templates", label: "Template CV", desc: "10 desain ATS friendly", icon: LayoutTemplate },
 ] as const;
 
+const PSIKOTES = [
+  { to: "/app/psikotes-numerik", label: "Tes Numerik", desc: "50 soal · 30 menit", icon: Calculator },
+  { to: "/app/psikotes-logika", label: "Logika & Penalaran", desc: "50 soal · 30 menit", icon: Brain },
+  { to: "/app/psikotes-verbal", label: "Kemampuan Verbal", desc: "50 soal · 30 menit", icon: Languages },
+  { to: "/app/pauli", label: "Pauli & Kraepelin", desc: "Hitung cepat ala tes koran", icon: Grid2x2 },
+  { to: "/app/psikotes-kepribadian", label: "Tes Kepribadian", desc: "50 pernyataan · 10 aspek", icon: UserCheck },
+  { to: "/app/psikotes-gambar", label: "Gambar & Spasial", desc: "Soal Wartegg + PDF", icon: Shapes },
+] as const;
+
 function DashboardPage() {
   const { data: me } = useMe();
   const { data } = useDashboard();
