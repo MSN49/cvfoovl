@@ -417,7 +417,7 @@ function BuilderPage() {
                     </Button>
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <Field label="Institusi" value={ed.school} onChange={(v) => update((d) => ({ ...d, education: d.education.map((x) => (x.id === ed.id ? { ...x, school: v } : x)) }))} />
+                    
                     <Field label="Jenjang" placeholder="S1" value={ed.degree} onChange={(v) => update((d) => ({ ...d, education: d.education.map((x) => (x.id === ed.id ? { ...x, degree: v } : x)) }))} />
                     <Field label="Jurusan" value={ed.field} onChange={(v) => update((d) => ({ ...d, education: d.education.map((x) => (x.id === ed.id ? { ...x, field: v } : x)) }))} />
                     <Field label="Lokasi" value={ed.location} onChange={(v) => update((d) => ({ ...d, education: d.education.map((x) => (x.id === ed.id ? { ...x, location: v } : x)) }))} />
