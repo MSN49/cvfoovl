@@ -29,7 +29,7 @@ const VERBAL_INFO = [
 
 const INFO = [
   { icon: ListChecks, label: "Jumlah soal", value: "50 Soal" },
-  { icon: Clock, label: "Waktu pengerjaan", value: "50 Menit" },
+  { icon: Clock, label: "Waktu pengerjaan", value: "30 Menit" },
   { icon: Sparkles, label: "Tingkat kesulitan", value: "Mudah – Menengah" },
   { icon: BookOpen, label: "Pembahasan", value: "Tersedia setelah tes" },
 ];
