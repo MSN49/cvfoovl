@@ -1,6 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { FilePlus2, ScanSearch, UserSearch, LayoutTemplate, FileText, Gauge, Sparkles } from "lucide-react";
+import {
+  FilePlus2,
+  ScanSearch,
+  UserSearch,
+  LayoutTemplate,
+  FileText,
+  Gauge,
+  Sparkles,
+  Calculator,
+  Brain,
+  Languages,
+  Shapes,
+  UserCheck,
+  Grid2x2,
+} from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/hooks/use-me";
 import { Button } from "@/components/ui/button";
