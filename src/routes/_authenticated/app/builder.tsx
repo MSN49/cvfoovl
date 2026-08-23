@@ -24,9 +24,8 @@ import {
   type TemplateId,
 } from "@/lib/cv-types";
 import { exportDocx, exportPdf } from "@/lib/export";
-import { improveWithAi, parseCvFromText, runAtsCheck } from "@/lib/ai.functions";
+import { improveWithAi, runAtsCheck } from "@/lib/ai.functions";
 import { CvPreview } from "@/components/cv-preview";
-import { CvUploader } from "@/components/cv-uploader";
 import { PhotoUpload } from "@/components/photo-upload";
 import { ScoreRing } from "@/components/score";
 import { Button } from "@/components/ui/button";
@@ -66,14 +65,12 @@ function BuilderPage() {
   const [cv, setCv] = useState<CvData>(emptyCv());
   const [loading, setLoading] = useState(Boolean(id));
   const [saving, setSaving] = useState(false);
-  const [importing, setImporting] = useState(false);
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [atsOpen, setAtsOpen] = useState(false);
   const [atsBusy, setAtsBusy] = useState(false);
   const [atsScore, setAtsScore] = useState<{ overall: number; suggestions: string[] } | null>(null);
 
-  const parse = useServerFn(parseCvFromText);
   const improve = useServerFn(improveWithAi);
   const ats = useServerFn(runAtsCheck);
   const dirty = useRef(false);
