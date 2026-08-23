@@ -269,18 +269,11 @@ function BuilderPage() {
             </div>
 
             <TabsContent value="personal" className="mt-4 space-y-6">
-              <div className="card-soft p-5">
-                <h2 className="mb-4 font-semibold">Impor dari CV lama</h2>
-                <CvUploader onText={(text) => void importCv(text)} busy={importing} />
-              </div>
               <div className="card-soft grid gap-4 p-5 sm:grid-cols-2">
                 <Field label="Nama lengkap" value={cv.personal.fullName} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, fullName: v } }))} />
-                <Field label="Headline / posisi" value={cv.personal.headline} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, headline: v } }))} />
                 <Field label="Email" value={cv.personal.email} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, email: v } }))} />
                 <Field label="Nomor HP" value={cv.personal.phone} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, phone: v } }))} />
                 <Field label="LinkedIn" value={cv.personal.linkedin} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, linkedin: v } }))} />
-                <Field label="Portofolio" value={cv.personal.portfolio} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, portfolio: v } }))} />
-                <Field label="Website" value={cv.personal.website} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, website: v } }))} />
                 <Field label="Alamat" value={cv.personal.address} onChange={(v) => update((d) => ({ ...d, personal: { ...d.personal, address: v } }))} />
                 <div className="sm:col-span-2">
                   <Label className="mb-2 block">Foto profil (opsional, hindari untuk CV ATS murni)</Label>
