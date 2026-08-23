@@ -5,6 +5,9 @@ import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { Users, Clock, FileText, Gauge, Loader2 } from "lucide-react";
 import { adminGetOverview, adminUpdateStatus } from "@/lib/account.functions";
+import { pauliAdminOverview } from "@/lib/pauli.functions";
+import { DIFFICULTY_LABEL, TEST_LABEL } from "@/lib/pauli-types";
+import pauliPdf from "@/assets/latihan-pauli-kraepelin.pdf.asset.json";
 import { useMe } from "@/hooks/use-me";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -89,6 +92,7 @@ function AdminPage() {
             <TabsTrigger value="analysis">Analisis</TabsTrigger>
             <TabsTrigger value="feedback">Masukan</TabsTrigger>
             <TabsTrigger value="logs">Aktivitas</TabsTrigger>
+            <TabsTrigger value="pauli">Pauli &amp; Kraepelin</TabsTrigger>
           </TabsList>
         </div>
 
@@ -239,6 +243,48 @@ function SimpleTable({ head, rows }: { head: string[]; rows: string[][] }) {
           ))}
         </TableBody>
       </Table>
+    </div>
+  );
+}
+
+function PauliAdminPanel() {
+  const { data, isLoading } = useQuery({ queryKey: ["admin-pauli"], queryFn: () => pauliAdminOverview({}) });
+  if (isLoading || !data) {
+    return (
+      <div className="flex h-40 items-center justify-center">
+        <Loader2 className="size-6 animate-spin text-primary" />
+      </div>
+    );
+  }
+  const s = data.stats;
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Stat icon={Users} label="Pengguna berlatih" value={s.totalUsers} />
+        <Stat icon={Gauge} label="Total sesi" value={s.totalSessions} />
+        <Stat icon={FileText} label="Sesi Pauli" value={s.pauli} />
+        <Stat icon={Clock} label="Sesi Kraepelin" value={s.kraepelin} />
+      </div>
+      <p className="text-sm text-muted-foreground">
+        Rata-rata akurasi {s.avgAccuracy}% · rata-rata kecepatan {s.avgSpeed} jawaban/menit. Soal dibuat otomatis
+        secara acak per sesi, sehingga tidak perlu pengelolaan bank soal manual.
+      </p>
+      <Button asChild variant="outline" size="sm">
+        <a href={pauliPdf.url} download="Latihan-Pauli-Kraepelin.pdf">
+          Download PDF latihan
+        </a>
+      </Button>
+      <SimpleTable
+        head={["Tanggal", "Tes", "Kesulitan", "Durasi", "Akurasi", "Kecepatan"]}
+        rows={data.sessions.map((r) => [
+          new Date(r.finishedAt).toLocaleString("id-ID"),
+          TEST_LABEL[r.testType],
+          DIFFICULTY_LABEL[r.difficulty],
+          `${r.durationSeconds / 60} menit`,
+          `${r.accuracy}%`,
+          `${r.speed}/menit`,
+        ])}
+      />
     </div>
   );
 }
