@@ -82,7 +82,7 @@ async function finalize(db: DB, row: Row) {
     const given = answers[String(i)];
     if (given === undefined || given === null) continue;
     answered += 1;
-    if (Number(given) === (numbers[i] + numbers[i + 1]) % 10) correct += 1;
+    if (Number(given) === ((numbers[i] ?? 0) + (numbers[i + 1] ?? 0)) % 10) correct += 1;
   }
   const wrong = answered - correct;
   const unanswered = total - answered;
@@ -232,7 +232,7 @@ export async function listPauliHistory(db: DB) {
         bestSpeed: Math.max(...rows.map((r) => r.speed)),
         avgAccuracy: Math.round((rows.reduce((s, r) => s + r.accuracy, 0) / rows.length) * 10) / 10,
         avgSpeed: Math.round((rows.reduce((s, r) => s + r.speed, 0) / rows.length) * 10) / 10,
-        lastAt: rows[0].finishedAt,
+        lastAt: rows[0]!.finishedAt,
       }
     : null;
   return { history: rows, stats };
