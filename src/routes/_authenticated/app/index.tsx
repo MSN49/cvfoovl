@@ -106,6 +106,41 @@ function DashboardPage() {
         ))}
       </section>
 
+      <section className="card-soft p-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-semibold">Latihan Psikotes Kerja</h2>
+            <p className="text-xs text-muted-foreground">Langsung pilih dan kerjakan soal psikotes.</p>
+          </div>
+          <div className="flex gap-2">
+            <Button asChild variant="outline" size="sm">
+              <Link to="/app/psikotes-history">Riwayat</Link>
+            </Button>
+            <Button asChild size="sm">
+              <Link to="/app/psikotes">Semua tes</Link>
+            </Button>
+          </div>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {PSIKOTES.map((p) => (
+            <Link
+              key={p.to}
+              to={p.to}
+              className="flex items-start gap-3 rounded-xl border border-border p-4 transition-shadow hover:shadow-lift"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                <p.icon className="size-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold">{p.label}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{p.desc}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="card-soft p-5">
           <div className="mb-4 flex items-center justify-between">
