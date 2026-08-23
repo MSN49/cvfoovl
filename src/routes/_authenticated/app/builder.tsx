@@ -472,7 +472,22 @@ function BuilderPage() {
                 {cv.languages.map((l) => (
                   <div key={l.id} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
                     <Field label="Bahasa" value={l.name} onChange={(v) => update((d) => ({ ...d, languages: d.languages.map((x) => (x.id === l.id ? { ...x, name: v } : x)) }))} />
-                    <Field label="Level" placeholder="Fasih" value={l.level} onChange={(v) => update((d) => ({ ...d, languages: d.languages.map((x) => (x.id === l.id ? { ...x, level: v } : x)) }))} />
+                    <div className="space-y-2">
+                      <Label>Level</Label>
+                      <Select
+                        value={l.level || undefined}
+                        onValueChange={(v) => update((d) => ({ ...d, languages: d.languages.map((x) => (x.id === l.id ? { ...x, level: v } : x)) }))}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder="Pilih level" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Menengah">Menengah</SelectItem>
+                          <SelectItem value="Mahir">Mahir</SelectItem>
+                          <SelectItem value="Fasih">Fasih</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
                     <Button
                       variant="ghost"
                       size="icon"
