@@ -195,6 +195,20 @@ function PsikotesPage() {
         <aside className="space-y-4">
           <div className="card-soft p-5">
             <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-sm font-bold">🔢 Latihan Pauli &amp; Kraepelin</h3>
+              <Badge className="bg-success/15 text-success hover:bg-success/15">Baru</Badge>
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Latihan hitung cepat ala tes koran dengan timer, akurasi, kecepatan, statistik, dan soal PDF.
+            </p>
+            <Button asChild className="mt-3 w-full">
+              <Link to="/app/pauli">Mulai Latihan</Link>
+            </Button>
+          </div>
+
+          <div className="card-soft p-5">
+
+            <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-sm font-bold">🧩 Tes Gambar &amp; Spasial</h3>
               <Badge className="bg-success/15 text-success hover:bg-success/15">Tersedia</Badge>
             </div>
